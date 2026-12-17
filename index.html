@@ -138,6 +138,37 @@ dl.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;margin:0 0 14px;
 dl.kv dt{color:var(--muted)}dl.kv dd{margin:0;word-break:break-word}
 .mask{letter-spacing:1px}
 
+
+/* kad peserta */
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.pcard{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px 16px 14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.pcard::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#2563eb,#06b6d4)}
+.ph{display:flex;gap:12px;align-items:flex-start}
+.pimg,.ph .ava{width:68px;height:82px;border-radius:10px;object-fit:cover;background:#2b4a9a;flex:none;cursor:pointer}
+.ph .ava{background:var(--soft);font-size:22px;display:grid;place-items:center}
+.pi{min-width:0}
+.bd{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.b{display:inline-block;padding:2px 9px;border-radius:7px;font-size:11.5px;font-weight:800;letter-spacing:.3px}
+.b-no{background:#e0e7ff;color:#3730a3}.b-l{background:#dbeafe;color:#1e40af}.b-p{background:#fce7f3;color:#9d174d}
+.pn{font-size:16px;line-height:1.2;text-transform:uppercase;color:#111827;margin:0 0 4px;padding:0;border:0;cursor:pointer}
+.pm{color:var(--muted);font-size:12.5px}
+.stg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.stg-l{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;width:92px;flex:none}
+.evc{display:inline-flex;align-items:center;gap:5px;padding:3px 4px 3px 9px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid}
+.evc.run{background:#eaf2ff;border-color:#bcd3ff;color:#1d4ed8}
+.evc.jump{background:#e8f8ef;border-color:#b9ebd0;color:#166534}
+.evc.throw{background:#f3ecff;border-color:#dcc9ff;color:#6b21a8}
+.evc.relay{background:#ffeef3;border-color:#ffc9d8;color:#be123c}
+.pill{display:inline-block;min-width:34px;text-align:center;padding:1px 7px;border-radius:999px;font-size:11.5px;font-weight:800;background:#e5e7eb;color:#374151}
+.pill.r1{background:#f59e0b;color:#fff}.pill.r2{background:#94a3b8;color:#fff}.pill.r3{background:#b7791f;color:#fff}
+.pill.bad{background:#fde8ea;color:#9b1226}.pill.q{background:#dbeafe;color:#1e40af;min-width:0}.pill.rbk{background:var(--red);color:#fff;min-width:0}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;font-size:13px;color:#92400e}
+.pa{display:flex;gap:8px;margin-top:auto;padding-top:2px}
+.pa .btn{flex:1;text-align:center;text-decoration:none;display:inline-grid;place-items:center}
+.btn.dok{border-color:#fbcfe8;color:#be185d;background:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.cards .empty{grid-column:1/-1}
+
 @media (max-width:640px){
   .bar{grid-template-columns:96px 1fr 36px}
   dl.kv{grid-template-columns:110px 1fr}
@@ -225,36 +256,39 @@ async function loadJSON(u){
   return r.json();
 }
 
+const negeriName = t => String(t||"").split(" ").map(w => w==="WP" ? w : w.charAt(0)+w.slice(1).toLowerCase()).join(" ");
 function buildIndex(){
   const D = S.data, R = S.rek;
   S.jadual = R.jadual;
   S.evInfo = new Map(R.jadual.map(j => [j.noAcara, j]));
-  // keputusan peringkat AKHIR sahaja
-  S.groups = new Map();
-  R.keputusan.filter(k => k.peringkat === "AKHIR").forEach(k => {
-    if(!S.groups.has(k.noAcara)) S.groups.set(k.noAcara, []);
-    S.groups.get(k.noAcara).push(k);
+  S.groups = new Map();          // keputusan peringkat AKHIR (tab Keputusan Akhir)
+  const allBlocks = new Map();   // semua peringkat (separuh akhir & akhir)
+  R.keputusan.forEach(k => {
+    if(!allBlocks.has(k.noAcara)) allBlocks.set(k.noAcara, []);
+    allBlocks.get(k.noAcara).push(k);
+    if(k.peringkat === "AKHIR"){ if(!S.groups.has(k.noAcara)) S.groups.set(k.noAcara, []); S.groups.get(k.noAcara).push(k); }
   });
-  // kedudukan peringkat akhir dipadankan melalui no. badan
-  const fin = new Map();
-  const push = (b, o) => { if(!fin.has(b)) fin.set(b, []); fin.get(b).push(o); };
+  // pencapaian dipadankan melalui no. badan
+  const byB = new Map();
+  const push = (b, o) => { if(!byB.has(b)) byB.set(b, []); byB.get(b).push(o); };
   const base = no => { const j = S.evInfo.get(no) || {}; return {noAcara:no, namaAcara:j.namaAcara, hari:j.hari, tarikh:j.tarikh, masa:j.masa, mula:j.mula, jenis:j.jenis}; };
-  S.groups.forEach((blocks, no) => blocks.forEach(b => {
-    if(b.jenis === "INDIVIDU") b.keputusan.forEach(r => push(r.noBadan, {...base(no), ked:r.ked || null, rekod:r.rekod, catatan:r.catatan}));
-  }));
+  R.keputusan.forEach(k => {
+    if(k.jenis === "INDIVIDU") k.keputusan.forEach(r => push(r.noBadan, {...base(k.noAcara), peringkat:k.peringkat, saringan:k.saringan, ked:r.ked || null, rekod:r.rekod, layak:r.layak || null, catatan:r.catatan}));
+  });
   S.P = D.peserta.map(p => {
-    const finals = (fin.get(p.noBadan) || []).slice();
+    const hasil = (byB.get(p.noBadan) || []).slice();
     // acara pasukan (relay): keputusan hanya menyenaraikan pasukan, jadi kedudukan diambil daripada rekod peserta
     p.acara.forEach(a => {
-      const blocks = S.groups.get(a.noAcara);
-      if(a.peringkat !== "AKHIR" || !blocks || blocks[0].jenis !== "PASUKAN") return;
-      const row = blocks[0].keputusan.find(r => r.kodPasukan === p.kodPasukan && (r.ked || null) === (a.ked || null) && r.rekod === a.rekod);
-      finals.push({...base(a.noAcara), ked:a.ked || null, rekod:a.rekod, catatan:row ? row.catatan : null});
+      const blk = (allBlocks.get(a.noAcara) || []).find(b => b.jenis === "PASUKAN" && b.peringkat === a.peringkat);
+      if(!blk) return;
+      const row = blk.keputusan.find(r => r.kodPasukan === p.kodPasukan && (r.ked || null) === (a.ked || null) && r.rekod === a.rekod);
+      hasil.push({...base(a.noAcara), peringkat:blk.peringkat, saringan:blk.saringan, ked:a.ked || null, rekod:a.rekod, layak:row ? row.layak : null, catatan:row ? row.catatan : null});
     });
-    finals.sort((x,y) => (x.tarikh||"").localeCompare(y.tarikh||"") || (x.mula||"").localeCompare(y.mula||"") || x.noAcara - y.noAcara);
-    return {...p, finals, nFinal:finals.length, jantina:jantina(p.kategori),
+    hasil.sort((x,y) => (x.tarikh||"").localeCompare(y.tarikh||"") || (x.mula||"").localeCompare(y.mula||"") || x.noAcara - y.noAcara);
+    const finals = hasil.filter(h => h.peringkat === "AKHIR");
+    return {...p, hasil, finals, nFinal:finals.length, jantina:jantina(p.kategori), negeri:negeriName(p.namaPasukan), tahunLahir:+String(p.tarikhLahir).slice(0,4),
       _s: norm([p.nama,p.noBadan,p.noIc,p.sekolah,p.namaPasukan,p.kategori,p.kaum,p.noKadOku,p.idPeserta,p.username,
-                ...finals.map(f => `${f.noAcara} ${f.namaAcara}`)].join(" "))};
+                ...hasil.map(f => `${f.noAcara} ${f.namaAcara}`)].join(" "))};
   });
   S.byBadan = new Map(S.P.map(p => [p.noBadan, p]));
   S.teams = R.pasukan.map(p => p.nama);
@@ -262,8 +296,8 @@ function buildIndex(){
 
 /* ============ penghala ============ */
 const VIEWS = {
-  "ringkasan":       {label:"Ringkasan",       init:initRingkasan},
   "peserta":         {label:"Peserta",         init:initPeserta},
+  "ringkasan":       {label:"Ringkasan",       init:initRingkasan},
   "jadual":          {label:"Jadual",          init:initJadual},
   "keputusan":       {label:"Keputusan Akhir", init:initKeputusan},
   "rekod-baru":      {label:"Rekod Baru",      init:initRekodBaru},
@@ -271,7 +305,7 @@ const VIEWS = {
 function route(){
   if(!S.ready) return;
   const [name, qs] = location.hash.replace(/^#\/?/, "").split("?");
-  const v = VIEWS[name] ? name : "ringkasan";
+  const v = VIEWS[name] ? name : "peserta";
   const params = new URLSearchParams(qs || "");
   $$(".view").forEach(s => s.hidden = s.dataset.view !== v);
   $$("#tabs a").forEach(a => a.getAttribute("href") === "#/"+v ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
@@ -301,14 +335,14 @@ window.addEventListener("hashchange", route);
 })();
 
 /* ============ komponen kecil ============ */
-function pager(state, total, onChange, host){
+function pager(state, total, onChange, host, sizes=[25,50,100,200]){
   const pages = Math.max(1, Math.ceil(total / state.size));
   state.page = Math.min(state.page, pages);
   host.innerHTML = `<div class="grp"><button class="btn" data-a="prev" ${state.page<=1?"disabled":""}>‹ Sebelum</button>
     <span aria-live="polite">Halaman ${state.page} / ${pages}</span>
     <button class="btn" data-a="next" ${state.page>=pages?"disabled":""}>Seterusnya ›</button></div>
     <label class="grp sub">Baris setiap halaman
-      <select data-a="size" aria-label="Baris setiap halaman">${[25,50,100,200].map(n=>`<option ${n===state.size?"selected":""}>${n}</option>`).join("")}</select></label>`;
+      <select data-a="size" aria-label="Baris setiap halaman">${sizes.map(n=>`<option ${n===state.size?"selected":""}>${n}</option>`).join("")}</select></label>`;
   host.onclick = e => { const a = e.target.closest("button")?.dataset.a; if(!a) return; state.page += a==="next" ? 1 : -1; onChange(); };
   host.onchange = e => { if(e.target.dataset.a==="size"){ state.size = +e.target.value; state.page = 1; onChange(); } };
 }
@@ -369,79 +403,185 @@ function initRingkasan(sec){
   </div>`;
 }
 
-/* ============ 2. PESERTA ============ */
+/* ============ penjana XLSX (tanpa pustaka luar) ============ */
+const CRC = (() => { const t = new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c = c&1 ? 0xEDB88320 ^ (c>>>1) : c>>>1; t[n]=c>>>0; } return t; })();
+const crc32 = u8 => { let c = 0xFFFFFFFF; for(let i=0;i<u8.length;i++) c = CRC[(c^u8[i])&255] ^ (c>>>8); return (c^0xFFFFFFFF)>>>0; };
+const u16 = v => [v&255,(v>>>8)&255], u32 = v => [v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];
+function zipStore(files){
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  const d = new Date(), tm = (d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1), dt = ((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate();
+  for(const f of files){
+    const nm = enc.encode(f.name), crc = crc32(f.data), sz = f.data.length;
+    const lh = new Uint8Array([0x50,0x4b,3,4, ...u16(20), ...u16(0x0800), ...u16(0), ...u16(tm), ...u16(dt), ...u32(crc), ...u32(sz), ...u32(sz), ...u16(nm.length), ...u16(0)]);
+    parts.push(lh, nm, f.data); central.push({nm, crc, sz, off}); off += lh.length + nm.length + sz;
+  }
+  const start = off;
+  for(const c of central){
+    const ch = new Uint8Array([0x50,0x4b,1,2, ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(tm), ...u16(dt), ...u32(c.crc), ...u32(c.sz), ...u32(c.sz), ...u16(c.nm.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(c.off)]);
+    parts.push(ch, c.nm); off += ch.length + c.nm.length;
+  }
+  parts.push(new Uint8Array([0x50,0x4b,5,6, ...u16(0), ...u16(0), ...u16(central.length), ...u16(central.length), ...u32(off-start), ...u32(start), ...u16(0)]));
+  return new Blob(parts, {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+}
+const colName = i => { let s = "", n = i+1; while(n>0){ const m=(n-1)%26; s = String.fromCharCode(65+m)+s; n = Math.floor((n-1)/26); } return s; };
+const xmlEsc = v => String(v).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "");
+function sheetXML(sh, first){
+  const rows = sh.rows, ncol = Math.max(1, ...rows.map(r => r.length));
+  let x = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">';
+  x += `<sheetViews><sheetView workbookViewId="0"${first?' tabSelected="1"':""}>${sh.freeze?'<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft"/>':""}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>`;
+  if(sh.widths) x += "<cols>" + sh.widths.map((w,i) => `<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("") + "</cols>";
+  x += "<sheetData>";
+  rows.forEach((r, ri) => {
+    x += `<row r="${ri+1}">`;
+    r.forEach((v, ci) => {
+      if(v === null || v === undefined || v === "") return;
+      const ref = colName(ci)+(ri+1), st = sh.header && ri===0 ? 1 : (sh.wrap && sh.wrap.includes(ci) ? 2 : 0), sa = st ? ` s="${st}"` : "";
+      x += typeof v === "number" ? `<c r="${ref}"${sa}><v>${v}</v></c>` : `<c r="${ref}" t="inlineStr"${sa}><is><t xml:space="preserve">${xmlEsc(v)}</t></is></c>`;
+    });
+    x += "</row>";
+  });
+  x += "</sheetData>";
+  if(sh.filter && rows.length > 1) x += `<autoFilter ref="A1:${colName(ncol-1)}${rows.length}"/>`;
+  return x + "</worksheet>";
+}
+function makeXlsx(sheets){
+  const enc = new TextEncoder(), H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main", RNS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+  const files = [
+    {name:"[Content_Types].xml", x:H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")+'</Types>'},
+    {name:"_rels/.rels", x:H+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${RNS}/officeDocument" Target="xl/workbook.xml"/></Relationships>`},
+    {name:"xl/workbook.xml", x:H+`<workbook xmlns="${NS}" xmlns:r="${RNS}"><sheets>${sheets.map((sh,i)=>`<sheet name="${xmlEsc(sh.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")}</sheets><definedNames>${sheets.map((sh,i)=>sh.filter && sh.rows.length>1 ? `<definedName name="_xlnm._FilterDatabase" localSheetId="${i}" hidden="1">'${xmlEsc(sh.name)}'!$A$1:$${colName(Math.max(...sh.rows.map(r=>r.length))-1)}$${sh.rows.length}</definedName>` : "").join("")}</definedNames></workbook>`},
+    {name:"xl/_rels/workbook.xml.rels", x:H+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${RNS}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length+1}" Type="${RNS}/styles" Target="styles.xml"/></Relationships>`},
+    {name:"xl/styles.xml", x:H+`<styleSheet xmlns="${NS}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0B2E6B"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`},
+    ...sheets.map((sh,i) => ({name:`xl/worksheets/sheet${i+1}.xml`, x:sheetXML(sh, i===0)})),
+  ].map(f => ({name:f.name, data:enc.encode(f.x)}));
+  return zipStore(files);
+}
+function download(blob, name){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+
+/* ============ 2. PESERTA (kad + penapis + eksport) ============ */
+const evKind = n => /^4 X/.test(n) ? "relay" : /^LOMPAT/.test(n) ? "jump" : /^(LONTAR|LEMPAR|REJAM)/.test(n) ? "throw" : "run";
+const shortEv = (n, kat) => { n = String(n||""); if(kat && n.endsWith(" "+kat)) return n.slice(0, -kat.length-1); return n.replace(/\s+(?:B[PDL][A-Z0-9\/]*|PH[LP]|KERDIL[A-Z\/]*)$/, ""); };
+const direct = h => /KE ACARA AKHIR/i.test(h.rekod || "");   // layak terus ke acara akhir (catatan TA)
+const layakTxt = l => l ? (/^q$/i.test(l) || l==="LAYAK" ? "Q" : l) : "";
+function chipHTML(h, p){
+  if(direct(h)) return `<span class="evc ${evKind(h.namaAcara)}" title="${esc(h.namaAcara)} · layak terus ke acara akhir">${esc(shortEv(h.namaAcara, p.kategori))}<span class="pill q">Terus ke akhir</span></span>`;
+  const pill = h.ked ? `<span class="pill r${h.ked<=3?h.ked:"x"}">Ke-${h.ked}</span>` : `<span class="pill bad">${esc(h.catatan && h.catatan!=="RBK" ? h.catatan : "-")}</span>`;
+  const q = h.layak ? `<span class="pill q" title="Layak ke peringkat seterusnya (${esc(h.layak)})">${esc(layakTxt(h.layak))}</span>` : "";
+  const rbk = h.catatan==="RBK" ? '<span class="pill rbk" title="Rekod baru kejohanan">RBK</span>' : "";
+  return `<span class="evc ${evKind(h.namaAcara)}" title="${esc(h.namaAcara)} · ${esc(h.rekod||"-")}${h.saringan?" · saringan "+esc(h.saringan):""}">${esc(shortEv(h.namaAcara, p.kategori))}${pill}${q}${rbk}</span>`;
+}
+function cardHTML(p){
+  const sa = p.hasil.filter(h => h.peringkat==="SEPARUH AKHIR"), ak = p.hasil.filter(h => h.peringkat==="AKHIR");
+  const line = (lbl, arr) => `<div class="stg"><span class="stg-l">${lbl}</span>${arr.length ? arr.map(h => chipHTML(h,p)).join("") : '<span class="sub">–</span>'}</div>`;
+  const ini = initials(p.nama);
+  return `<article class="pcard" aria-label="${esc(p.nama)}">
+    <div class="ph">
+      ${p.gambar ? `<img class="pimg" loading="lazy" referrerpolicy="no-referrer" src="${esc(p.gambar)}" alt="Gambar ${esc(p.nama)}" data-fb="${esc(ini)}" data-open="${esc(p.noBadan)}">` : `<span class="ava" data-open="${esc(p.noBadan)}">${esc(ini)}</span>`}
+      <div class="pi">
+        <div class="bd"><span class="b b-no">${esc(p.noBadan)}</span><span class="b ${p.jantina==="Perempuan"?"b-p":"b-l"}">${esc(p.jantina.toUpperCase())}</span></div>
+        <h3 class="pn" data-open="${esc(p.noBadan)}">${esc(p.nama)}</h3>
+        <div class="pm">${esc(p.negeri)} · ${esc(p.kategori)} · Lahir ${p.tahunLahir} · ${p.umur} thn</div>
+      </div>
+    </div>
+    ${line("Separuh akhir", sa)}${line("Akhir", ak)}
+    <div class="note"><b>Catatan:</b> ${esc(p.sekolah || "-")}</div>
+    <div class="pa"><button type="button" class="btn pri" data-open="${esc(p.noBadan)}">Butiran</button>${p.dokumen ? `<a class="btn dok" href="${esc(p.dokumen)}" target="_blank" rel="noopener noreferrer">Dokumen</a>` : ""}</div>
+  </article>`;
+}
+
+function exportPeserta(rows, st){
+  const d = new Date(), pad = n => String(n).padStart(2,"0");
+  const stamp = `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}`;
+  const dmy = iso => { const [y,m,dd] = String(iso).split("-"); return `${dd}/${m}/${y}`; };
+  const kedS = h => h.ked ? `Ke-${h.ked}` : (h.catatan && h.catatan!=="RBK" ? h.catatan : "-");
+  const txt = (arr, p) => arr.map(h => direct(h) ? `${shortEv(h.namaAcara,p.kategori)}: Terus ke acara akhir` : `${shortEv(h.namaAcara,p.kategori)}: ${kedS(h)}${h.rekod?` (${h.rekod})`:""}${h.layak?` ${layakTxt(h.layak)}`:""}${h.catatan==="RBK"?" RBK":""}`).join("\n");
+  const sPeserta = [["Bil","Nama","No. Badan","Jantina","Umur","Tarikh Lahir","Kategori","Negeri","Catatan (Sekolah / Institusi)","Pencapaian Separuh Akhir","Pencapaian Akhir"]];
+  const sKeputusan = [["Nama","No. Badan","Negeri","Kategori","No. Acara","Acara","Peringkat","Hari","Rekod","Kedudukan","Layak","Catatan"]];
+  rows.forEach((p,i) => {
+    sPeserta.push([i+1, p.nama, p.noBadan, p.jantina, p.umur, dmy(p.tarikhLahir), p.kategori, p.negeri, p.sekolah || "",
+      txt(p.hasil.filter(h=>h.peringkat==="SEPARUH AKHIR"), p), txt(p.hasil.filter(h=>h.peringkat==="AKHIR"), p)]);
+    p.hasil.forEach(h => sKeputusan.push([p.nama, p.noBadan, p.negeri, p.kategori, h.noAcara, h.namaAcara, h.peringkat, HARI[h.hari] || "", direct(h) ? "" : (h.rekod || ""), h.ked || "", direct(h) ? "Terus ke acara akhir" : layakTxt(h.layak), direct(h) ? "" : (h.catatan || "")]));
+  });
+  const fl = [["Carian",st.q],["Umur",st.umur ? st.umur+" tahun" : ""],["Jantina",st.jantina],["Negeri",st.negeri ? negeriName(st.negeri) : ""],["Kategori",st.kategori]].filter(x => x[1]);
+  const info = [["Dashboard TID – SSMPK Olahraga",""],["Kejohanan",S.rek.meta.nama],["Kod pertandingan",S.rek.meta.kod],["Tarikh eksport",`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`],
+    ["Jumlah peserta dieksport",rows.length],["Jumlah keseluruhan peserta",S.P.length],["",""],["Penapis aktif",fl.length ? "" : "Tiada (semua peserta)"], ...fl];
+  const blob = makeXlsx([
+    {name:"Peserta", rows:sPeserta, header:true, freeze:true, filter:true, widths:[6,38,11,11,7,13,11,16,40,46,46], wrap:[9,10]},
+    {name:"Keputusan", rows:sKeputusan, header:true, freeze:true, filter:true, widths:[38,11,16,11,10,26,16,10,11,11,8,10]},
+    {name:"Maklumat", rows:info, widths:[30,60]},
+  ]);
+  const slug = [st.negeri, st.kategori, st.jantina, st.umur ? st.umur+"thn" : ""].filter(Boolean).join("-").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  download(blob, `peserta_${S.rek.meta.kod}${slug?"_"+slug:""}_${stamp}.xlsx`);
+}
+
 function initPeserta(sec){
-  const st = {q:"", pasukan:"", kategori:"", kaum:"", status:"", jantina:"", key:"bil", dir:1, page:1, size:50};
-  const cats = uniq(S.P.map(p=>p.kategori)).sort((a,b)=>a.localeCompare(b,"ms",{numeric:true}));
+  const st = {q:"", umur:"", jantina:"", negeri:"", kategori:"", sort:"asal", page:1, size:24};
+  const ages = uniq(S.P.map(p => p.umur)).sort((a,b) => a-b);
+  const cats = uniq(S.P.map(p => p.kategori)).sort((a,b) => a.localeCompare(b,"ms",{numeric:true}));
   sec.innerHTML = `<h2>Peserta</h2>
   <div class="toolbar">
-    <label class="grow">Carian<input type="search" id="p-q" placeholder="Nama, no. badan, sekolah, no. IC…" autocomplete="off"></label>
-    <label>Pasukan<select id="p-t">${options(S.teams)}</select></label>
-    <label>Kategori<select id="p-k">${options(cats)}</select></label>
+    <label class="grow">Carian<input type="search" id="p-q" placeholder="Nama, no. badan, sekolah, acara…" autocomplete="off"></label>
+    <label>Umur<select id="p-u"><option value="">Semua</option>${ages.map(a=>`<option value="${a}">${a} tahun</option>`).join("")}</select></label>
     <label>Jantina<select id="p-j">${options(["Lelaki","Perempuan"])}</select></label>
-    <label>Kaum<select id="p-r">${options(Object.keys(S.data.statistikKaum))}</select></label>
-    <label>Status data<select id="p-s"><option value="">Semua</option><option value="LENGKAP">Lengkap</option><option value="TIDAK LENGKAP">Tidak lengkap</option></select></label>
+    <label>Negeri<select id="p-t"><option value="">Semua</option>${S.teams.map(t=>`<option value="${esc(t)}">${esc(negeriName(t))}</option>`).join("")}</select></label>
+    <label>Kategori<select id="p-k">${options(cats)}</select></label>
+    <label>Isih<select id="p-s"><option value="asal">Asal (negeri)</option><option value="nama">Nama A–Z</option><option value="badan">No. badan</option><option value="umur">Umur</option><option value="negeri">Negeri</option></select></label>
     <button class="btn" id="p-reset" type="button">Set semula</button>
+    <button class="btn pri" id="p-xls" type="button">⬇ Eksport Excel</button>
   </div>
   <div class="count" id="p-count" aria-live="polite"></div>
-  <div class="tbl-wrap"><table id="p-tbl"><caption class="sr" style="position:absolute;left:-9999px">Senarai peserta</caption><thead></thead><tbody></tbody></table></div>
+  <div class="cards" id="p-cards"></div>
   <div class="pager" id="p-pager"></div>`;
-  const cols = [{t:"Bil",k:"bil",cls:"num"},{t:"Gambar"},{t:"Nama",k:"nama"},{t:"No. badan",k:"noBadan"},{t:"Pasukan",k:"namaPasukan"},{t:"Kategori",k:"kategori"},{t:"Umur",k:"umur",cls:"num"},{t:"Sekolah / institusi",k:"sekolah"},{t:"Acara akhir",k:"nFinal",cls:"num"},{t:"Kedudukan acara akhir"},{t:"Data",k:"statusData"}];
-  const tbl = $("#p-tbl", sec);
-  function render(){
+  function filtered(){
     const toks = norm(st.q).split(/\s+/).filter(Boolean);
-    let rows = S.P.filter(p =>
-      (!st.pasukan || p.namaPasukan===st.pasukan) && (!st.kategori || p.kategori===st.kategori) &&
-      (!st.kaum || p.kaum===st.kaum) && (!st.status || p.statusData===st.status) && (!st.jantina || p.jantina===st.jantina) &&
-      toks.every(t => p._s.includes(t)));
-    rows = sortBy(rows, st.key, st.dir);
-    const total = rows.length, start = (Math.min(st.page, Math.max(1,Math.ceil(total/st.size)))-1)*st.size;
-    const view = rows.slice(start, start+st.size);
-    $("thead", tbl).innerHTML = `<tr>${sortHeader(cols, st)}</tr>`;
-    $("tbody", tbl).innerHTML = view.length ? view.map(p => `<tr class="clickable" tabindex="0" data-b="${esc(p.noBadan)}" aria-label="Butiran ${esc(p.nama)}">
-      <td class="num">${p.bil}</td>
-      <td>${p.gambar?`<img class="thumb" loading="lazy" referrerpolicy="no-referrer" src="${esc(p.gambar)}" alt="" data-fb="${esc(initials(p.nama))}">`:`<span class="ava" aria-hidden="true">${esc(initials(p.nama))}</span>`}</td>
-      <td><span class="nm">${esc(p.nama)}</span><div class="sub">${esc(p.jantina)} · ${esc(p.kaum||"-")}</div></td>
-      <td>${esc(p.noBadan)}</td><td>${esc(p.namaPasukan)}</td><td><span class="chip">${esc(p.kategori)}</span></td>
-      <td class="num">${p.umur ?? "-"}</td><td>${esc(p.sekolah||"-")}</td><td class="num">${p.nFinal}</td><td>${finalsBrief(p)}</td>
-      <td>${p.statusData==="LENGKAP"?yes:no}</td></tr>`).join("") : `<tr><td colspan="${cols.length}" class="empty">Tiada peserta sepadan dengan carian.</td></tr>`;
-    $("#p-count", sec).textContent = `Menunjukkan ${total ? start+1 : 0}–${start+view.length} daripada ${total} peserta (jumlah ${S.P.length})`;
-    pager(st, total, render, $("#p-pager", sec));
+    const rows = S.P.filter(p => (!st.umur || p.umur === +st.umur) && (!st.jantina || p.jantina === st.jantina) && (!st.negeri || p.namaPasukan === st.negeri)
+      && (!st.kategori || p.kategori === st.kategori) && toks.every(t => p._s.includes(t)));
+    const key = {asal:null, nama:"nama", badan:"noBadan", umur:"umur", negeri:"namaPasukan"}[st.sort];
+    return key ? sortBy(rows, key) : rows;
   }
-  bindSort(tbl, st, render);
-  const bind = (id,key) => $(id,sec).addEventListener("change", e => { st[key]=e.target.value; st.page=1; render(); });
-  bind("#p-t","pasukan"); bind("#p-k","kategori"); bind("#p-r","kaum"); bind("#p-s","status"); bind("#p-j","jantina");
-  $("#p-q",sec).addEventListener("input", debounce(e => { st.q=e.target.value; st.page=1; render(); }));
-  $("#p-reset",sec).addEventListener("click", () => { Object.assign(st,{q:"",pasukan:"",kategori:"",kaum:"",status:"",jantina:"",page:1}); $$("input,select",sec.querySelector(".toolbar")).forEach(x=>x.value=""); render(); });
-  const open = tr => { const p = S.byBadan.get(tr.dataset.b); if(p) openPeserta(p); };
-  tbl.addEventListener("click", e => { const tr = e.target.closest("tr.clickable"); if(tr) open(tr); });
-  tbl.addEventListener("keydown", e => { if((e.key==="Enter"||e.key===" ") && e.target.matches("tr.clickable")){ e.preventDefault(); open(e.target); } });
+  function render(){
+    const rows = filtered(), total = rows.length;
+    const start = (Math.min(st.page, Math.max(1, Math.ceil(total/st.size))) - 1) * st.size, view = rows.slice(start, start+st.size);
+    $("#p-cards", sec).innerHTML = view.map(cardHTML).join("") || `<div class="card empty">Tiada peserta sepadan dengan penapis.</div>`;
+    $("#p-count", sec).textContent = `Menunjukkan ${total ? start+1 : 0}–${start+view.length} daripada ${total} peserta (jumlah ${S.P.length})`;
+    const x = $("#p-xls", sec); x.disabled = !total; x.textContent = `⬇ Eksport Excel (${total})`;
+    pager(st, total, render, $("#p-pager", sec), [12,24,48,96]);
+  }
+  const bind = (id, key) => $(id, sec).addEventListener("change", e => { st[key] = e.target.value; st.page = 1; render(); });
+  bind("#p-u","umur"); bind("#p-j","jantina"); bind("#p-t","negeri"); bind("#p-k","kategori"); bind("#p-s","sort");
+  $("#p-q", sec).addEventListener("input", debounce(e => { st.q = e.target.value; st.page = 1; render(); }));
+  $("#p-reset", sec).addEventListener("click", () => {
+    Object.assign(st, {q:"", umur:"", jantina:"", negeri:"", kategori:"", sort:"asal", page:1});
+    $$("input,select", $(".toolbar", sec)).forEach(x => x.value = x.id==="p-s" ? "asal" : ""); render();
+  });
+  $("#p-xls", sec).addEventListener("click", () => exportPeserta(filtered(), st));
+  $("#p-cards", sec).addEventListener("click", e => { const t = e.target.closest("[data-open]"); const p = t && S.byBadan.get(t.dataset.open); if(p) openPeserta(p); });
   render();
 }
 
-function finalsBrief(p){
-  return p.finals.length
-    ? p.finals.map(f => `<div class="sub" style="white-space:nowrap">${esc(f.namaAcara)} · <b>${esc(kedText(f))}</b>${f.catatan==="RBK"?' <span class="chip rbk">RBK</span>':""}</div>`).join("")
-    : '<span class="sub">-</span>';
-}
 function mask(v, keep=4){ v = String(v||""); return v.length<=keep ? v : "•".repeat(v.length-keep) + v.slice(-keep); }
 function openPeserta(p){
   const dlg = $("#dlg");
-  const ev = p.finals.map(f => `<tr class="${f.ked && f.ked<=3 ? "m"+f.ked : ""}">
-      <td class="num"><a href="#/keputusan?no=${f.noAcara}" data-close>${f.noAcara}</a></td>
-      <td>${esc(f.namaAcara)}</td>
-      <td style="white-space:nowrap">${f.hari?esc(HARI[f.hari]):""}${f.masa?` · ${esc(f.masa)}`:""}</td>
-      <td><b>${esc(f.rekod||"-")}</b></td><td class="num"><b>${f.ked || "-"}</b></td>
-      <td>${f.catatan ? `<span class="chip ${chipCls(f.catatan)}">${esc(f.catatan)}</span>` : "-"}</td></tr>`).join("");
+  const ev = p.hasil.map(f => `<tr class="${f.peringkat==="AKHIR" && f.ked && f.ked<=3 ? "m"+f.ked : ""}">
+      <td class="num">${S.groups.has(f.noAcara) ? `<a href="#/keputusan?no=${f.noAcara}" data-close>${f.noAcara}</a>` : f.noAcara}</td>
+      <td>${esc(f.namaAcara)}<div class="sub">${f.hari?esc(HARI[f.hari]):""}${f.masa?` · ${esc(f.masa)}`:""}</div></td>
+      <td><span class="chip ${f.peringkat==="AKHIR"?"fin":"q"}">${esc(f.peringkat)}</span>${f.saringan?`<div class="sub">Saringan ${esc(f.saringan)}</div>`:""}</td>
+      <td><b>${direct(f) ? "-" : esc(f.rekod||"-")}</b></td><td class="num"><b>${f.ked || "-"}</b></td>
+      <td>${direct(f) ? '<span class="chip q">Layak terus ke acara akhir</span>' : [f.layak?`<span class="chip q">${esc(layakTxt(f.layak))}</span>`:"", f.catatan?`<span class="chip ${chipCls(f.catatan)}">${esc(f.catatan)}</span>`:""].filter(Boolean).join(" ") || "-"}</td></tr>`).join("");
   dlg.innerHTML = `
   <div class="dlg-h">
     ${p.gambar?`<img referrerpolicy="no-referrer" src="${esc(p.gambar)}" alt="Gambar ${esc(p.nama)}" data-fb="${esc(initials(p.nama))}">`:`<span class="ava">${esc(initials(p.nama))}</span>`}
-    <div><h2 id="dlg-title">${esc(p.nama)}</h2><p>${esc(p.namaPasukan)} · ${esc(p.noBadan)} · ${esc(p.kategori)}</p></div>
+    <div><h2 id="dlg-title">${esc(p.nama)}</h2><p>${esc(p.negeri)} · ${esc(p.noBadan)} · ${esc(p.kategori)}</p></div>
     <button class="dlg-x" type="button" data-close aria-label="Tutup">✕</button>
   </div>
   <div class="dlg-b">
     <dl class="kv">
-      <dt>Sekolah / institusi</dt><dd>${esc(p.sekolah||"-")}</dd>
+      <dt>Catatan (sekolah)</dt><dd>${esc(p.sekolah||"-")}</dd>
       <dt>Jantina</dt><dd>${esc(p.jantina)}</dd>
       <dt>Tarikh lahir / umur</dt><dd>${fmtDate(p.tarikhLahir)} · ${p.umur ?? "-"} tahun</dd>
       <dt>Kaum</dt><dd>${esc(p.kaum||"-")}</dd>
@@ -454,9 +594,9 @@ function openPeserta(p){
       <dt>Dokumen</dt><dd>${p.dokumen?`<a href="${esc(p.dokumen)}" target="_blank" rel="noopener noreferrer">Buka dokumen</a>`:"Tiada"}</dd>
     </dl>
     <button class="btn" type="button" id="reveal">Papar no. IC &amp; kad OKU</button>
-    <h3 style="margin:16px 0 8px;color:var(--navy)">Acara &amp; kedudukan peringkat akhir (${p.nFinal})</h3>
-    ${p.finals.length ? `<div class="tbl-wrap"><table><thead><tr><th class="num">No</th><th>Acara</th><th>Hari / masa</th><th>Rekod</th><th class="num">Kedudukan</th><th>Catatan</th></tr></thead><tbody>${ev}</tbody></table></div>` : `<p class="sub">Tiada keputusan peringkat akhir direkodkan untuk peserta ini.</p>`}
-    <p class="sub" style="margin-top:8px">Hanya acara peringkat akhir dipaparkan. Keputusan dipadankan melalui no. badan ${esc(p.noBadan)}.</p>
+    <h3 style="margin:16px 0 8px;color:var(--navy)">Pencapaian separuh akhir &amp; akhir (${p.hasil.length})</h3>
+    ${p.hasil.length ? `<div class="tbl-wrap"><table><thead><tr><th class="num">No</th><th>Acara</th><th>Peringkat</th><th>Rekod</th><th class="num">Ked.</th><th>Catatan</th></tr></thead><tbody>${ev}</tbody></table></div>` : `<p class="sub">Tiada keputusan direkodkan untuk peserta ini.</p>`}
+    <p class="sub" style="margin-top:8px">Keputusan dipadankan melalui no. badan ${esc(p.noBadan)}. Kedudukan separuh akhir ialah kedudukan dalam saringan masing-masing; Q/q = layak ke peringkat seterusnya.</p>
   </div>`;
   let shown = false;
   $("#reveal", dlg).onclick = e => {
