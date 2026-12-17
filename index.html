@@ -4,156 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dashboard TID – SSMPK Olahraga</title>
+<meta name="description" content="Senarai peserta Kejohanan Olahraga Pendidikan Khas MSSM Ke-24 2026 dengan penapis umur, jantina, negeri dan kategori.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b2e6b'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23f5b700'/%3E%3C/svg%3E">
-<meta name="description" content="Dashboard Kejohanan Olahraga Pendidikan Khas MSSM Ke-24 2026: peserta, jadual, keputusan peringkat akhir dan rekod baru.">
 <style>
-:root{
-  --navy:#0b2e6b; --navy-2:#123f8f; --blue:#0a66c2; --gold:#f5b700; --red:#c8102e; --green:#188a4a; --teal:#12899f;
-  --bg:#f3f5f9; --card:#fff; --ink:#18202f; --muted:#5b6578; --line:#dde2ec; --soft:#eef2f9;
-  --g:#fff3c4; --s:#e8ebf0; --b:#f6e1cd; --radius:12px;
-  --shadow:0 1px 2px rgba(16,30,60,.06),0 4px 14px rgba(16,30,60,.06);
-}
+:root{--navy:#0b2e6b;--navy-2:#123f8f;--gold:#f5b700;--red:#c8102e;--bg:#f3f5f9;--ink:#18202f;--muted:#5b6578;--line:#dde2ec;--soft:#eef2f9;--shadow:0 1px 2px rgba(16,30,60,.06),0 4px 14px rgba(16,30,60,.06)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-h1,h2,h3{line-height:1.2;margin:0}
-a{color:var(--blue)}
+h1,h3{line-height:1.2;margin:0}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
-.skip{position:absolute;left:-999px;top:0;background:#fff;padding:8px 12px;z-index:100}
-.skip:focus{left:8px;top:8px}
 
-/* header */
 .top{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;padding:18px 16px 14px}
 .top .wrap{max-width:1200px;margin:0 auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.badge-logo{width:52px;height:52px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:12px;letter-spacing:0;flex:none}
+.logo{width:52px;height:52px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:12px;flex:none}
 .top h1{font-size:clamp(18px,3.2vw,26px)}
 .top p{margin:2px 0 0;opacity:.85;font-size:13.5px}
 .top .grow{flex:1;min-width:220px}
-.top .when{font-size:12.5px;opacity:.8;text-align:right}
+.top .when{font-size:12.5px;opacity:.8}
 
-nav.tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 6px rgba(16,30,60,.05)}
-nav.tabs ul{max-width:1200px;margin:0 auto;padding:0 8px;list-style:none;display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
-nav.tabs a{display:block;padding:12px 14px;text-decoration:none;color:var(--muted);font-weight:600;white-space:nowrap;border-bottom:3px solid transparent}
-nav.tabs a:hover{color:var(--navy)}
-nav.tabs a[aria-current="page"]{color:var(--navy);border-bottom-color:var(--gold)}
-
-main{max-width:1200px;margin:0 auto;padding:18px 12px 40px}
-main:focus{outline:none}
-.view[hidden]{display:none}
-.view>h2{font-size:20px;margin:4px 0 12px;color:var(--navy)}
-
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-.pad{padding:14px 16px}
-.grid{display:grid;gap:12px}
-.stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.stat{padding:14px 16px;border-left:5px solid var(--blue)}
-.stat b{display:block;font-size:30px;line-height:1.1;color:var(--navy)}
-.stat span{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.4px}
-.stat.g{border-color:var(--green)}.stat.t{border-color:var(--teal)}.stat.y{border-color:var(--gold)}.stat.r{border-color:var(--red)}
-.cols-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}
-.card h3{font-size:16px;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--navy)}
-
-/* toolbar */
-.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-bottom:12px}
+main{max-width:1200px;margin:0 auto;padding:18px 12px 30px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:10px}
 .toolbar label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);font-weight:600}
-.toolbar input,.toolbar select{height:38px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:130px}
-.toolbar input[type=search]{min-width:min(100%,260px)}
-.toolbar .grow{flex:1 1 240px}
-.toolbar .grow input{width:100%}
-.btn{height:38px;padding:0 14px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;font-weight:600}
+.toolbar select{height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:150px}
+.btn{height:40px;padding:0 16px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;font-weight:600}
 .btn:hover{background:var(--soft)}
 .btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
 .btn.pri:hover{background:var(--navy-2)}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
-.seg button{border:0;background:transparent;padding:0 14px;height:38px;cursor:pointer;font-weight:600;color:var(--muted)}
-.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
-.count{color:var(--muted);font-size:13px;margin:4px 2px 8px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.toolbar .push{margin-left:auto}
+.count{color:var(--muted);font-size:13px;margin:6px 2px 12px}
 
-/* tables */
-.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
-thead th{background:var(--soft);color:var(--navy);font-size:12.5px;text-transform:uppercase;letter-spacing:.3px;position:sticky;top:0;white-space:nowrap}
-tbody tr:last-child td{border-bottom:0}
-tbody tr:hover{background:#fafcff}
-td.num,th.num{text-align:center;font-variant-numeric:tabular-nums}
-tr.clickable{cursor:pointer}
-th button{all:unset;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
-th button:focus-visible{outline:3px solid var(--gold)}
-th[aria-sort="ascending"] button::after{content:"▲";font-size:10px}
-th[aria-sort="descending"] button::after{content:"▼";font-size:10px}
-tr.m1 td,tr.m2 td,tr.m3 td{background:#eef5ff}
-tr.hit td{box-shadow:inset 0 0 0 999px rgba(10,102,194,.09)}
-.thumb{width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--soft);display:block}
-.ava{width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--navy);display:inline-grid;place-items:center;font-weight:700;font-size:13px}
-.nm{font-weight:600}
-.sub{color:var(--muted);font-size:12.5px}
-
-.chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;background:var(--soft);color:var(--navy);border:1px solid var(--line);white-space:nowrap}
-.chip.ok{background:#e4f5ec;color:#0e6a38;border-color:#bfe5cf}
-.chip.warn{background:#fff1d6;color:#8a5b00;border-color:#f3d79b}
-.chip.rbk{background:var(--red);color:#fff;border-color:var(--red)}
-.chip.q{background:#e1f0ff;color:#0a4c92;border-color:#b9d8f8}
-.chip.bad{background:#fde8ea;color:#9b1226;border-color:#f6c1c8}
-.chip.fin{background:var(--navy);color:#fff;border-color:var(--navy)}
-.chip.js{background:#fff;}
-
-.pager{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:10px}
-.pager .grp{display:flex;gap:6px;align-items:center}
-
-/* bars */
-.bars{padding:10px 16px 14px;display:grid;gap:6px}
-.bar{display:grid;grid-template-columns:130px 1fr 42px;gap:8px;align-items:center;font-size:13px}
-.bar i{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--blue),var(--teal))}
-.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
-.bar .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-/* keputusan cards */
-.ev{margin-bottom:14px;overflow:hidden}
-.ev header{display:flex;gap:12px;align-items:center;padding:10px 14px;flex-wrap:wrap;border-bottom:1px solid var(--line);background:linear-gradient(#fff,#f8faff)}
-.ev .no{min-width:52px;text-align:center;padding:4px 8px;border:2px solid var(--navy);border-radius:8px;font-weight:800;color:var(--navy);font-size:18px}
-.ev h3{padding:0;border:0;font-size:17px}
-.ev .meta{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
-.ev .rec{padding:8px 14px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
-.ev .rec b{color:var(--ink)}
-.ev .sar{padding:6px 14px;background:var(--soft);font-weight:700;color:var(--navy);font-size:13px}
-.ev table th{position:static}
-
-.empty{padding:28px;text-align:center;color:var(--muted)}
-.err{margin:30px auto;max-width:640px;padding:18px;border:1px solid #f6c1c8;background:#fff5f6;border-radius:var(--radius)}
-.err code{background:#fff;padding:1px 5px;border-radius:4px;border:1px solid var(--line)}
-footer{max-width:1200px;margin:0 auto;padding:0 12px 28px;color:var(--muted);font-size:12.5px}
-
-/* dialog */
-dialog{border:0;border-radius:16px;padding:0;width:min(720px,94vw);max-height:92vh;box-shadow:0 20px 60px rgba(0,0,0,.35)}
-dialog::backdrop{background:rgba(10,20,40,.55)}
-.dlg-h{display:flex;gap:14px;align-items:center;padding:16px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff}
-.dlg-h img,.dlg-h .ava{width:84px;height:84px;border-radius:12px;object-fit:cover;background:#fff;color:var(--navy);font-size:26px;flex:none}
-.dlg-h h2{font-size:19px}
-.dlg-h p{margin:3px 0 0;opacity:.9;font-size:13.5px}
-.dlg-x{margin-left:auto;align-self:flex-start;background:rgba(255,255,255,.18);border:0;color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:18px}
-.dlg-b{padding:14px 16px 18px;overflow:auto;max-height:calc(92vh - 130px)}
-dl.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;margin:0 0 14px;font-size:14px}
-dl.kv dt{color:var(--muted)}dl.kv dd{margin:0;word-break:break-word}
-.mask{letter-spacing:1px}
-
-
-/* kad peserta */
-.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}
 .pcard{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px 16px 14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
 .pcard::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#2563eb,#06b6d4)}
 .ph{display:flex;gap:12px;align-items:flex-start}
-.pimg,.ph .ava{width:68px;height:82px;border-radius:10px;object-fit:cover;background:#2b4a9a;flex:none;cursor:pointer}
-.ph .ava{background:var(--soft);font-size:22px;display:grid;place-items:center}
+.pimg,.ava{width:68px;height:82px;border-radius:10px;object-fit:cover;background:#2b4a9a;flex:none}
+.ava{background:var(--soft);color:var(--navy);font-weight:700;font-size:22px;display:grid;place-items:center}
 .pi{min-width:0}
 .bd{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
 .b{display:inline-block;padding:2px 9px;border-radius:7px;font-size:11.5px;font-weight:800;letter-spacing:.3px}
 .b-no{background:#e0e7ff;color:#3730a3}.b-l{background:#dbeafe;color:#1e40af}.b-p{background:#fce7f3;color:#9d174d}
-.pn{font-size:16px;line-height:1.2;text-transform:uppercase;color:#111827;margin:0 0 4px;padding:0;border:0;cursor:pointer}
-.pm{color:var(--muted);font-size:12.5px}
+.pn{font-size:16px;line-height:1.2;text-transform:uppercase;color:#111827;margin:0 0 4px}
+.pm{color:var(--muted);font-size:12.5px;word-break:break-word}
 .stg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .stg-l{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;width:92px;flex:none}
+.sub{color:var(--muted);font-size:12.5px}
 .evc{display:inline-flex;align-items:center;gap:5px;padding:3px 4px 3px 9px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid}
 .evc.run{background:#eaf2ff;border-color:#bcd3ff;color:#1d4ed8}
 .evc.jump{background:#e8f8ef;border-color:#b9ebd0;color:#166534}
@@ -162,246 +57,66 @@ dl.kv dt{color:var(--muted)}dl.kv dd{margin:0;word-break:break-word}
 .pill{display:inline-block;min-width:34px;text-align:center;padding:1px 7px;border-radius:999px;font-size:11.5px;font-weight:800;background:#e5e7eb;color:#374151}
 .pill.r1{background:#f59e0b;color:#fff}.pill.r2{background:#94a3b8;color:#fff}.pill.r3{background:#b7791f;color:#fff}
 .pill.bad{background:#fde8ea;color:#9b1226}.pill.q{background:#dbeafe;color:#1e40af;min-width:0}.pill.rbk{background:var(--red);color:#fff;min-width:0}
-.note{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;font-size:13px;color:#92400e}
-.pa{display:flex;gap:8px;margin-top:auto;padding-top:2px}
-.pa .btn{flex:1;text-align:center;text-decoration:none;display:inline-grid;place-items:center}
-.btn.dok{border-color:#fbcfe8;color:#be185d;background:#fff}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.cards .empty{grid-column:1/-1}
+.note{margin-top:auto;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;font-size:13px;color:#92400e}
 
-@media (max-width:640px){
-  .bar{grid-template-columns:96px 1fr 36px}
-  dl.kv{grid-template-columns:110px 1fr}
-  .top .when{text-align:left}
-  th,td{padding:7px 8px}
-}
-@media print{
-  nav.tabs,.toolbar,.pager,.skip,dialog{display:none!important}
-  body{background:#fff}.top{background:#fff;color:#000;border-bottom:2px solid #000}
-}
+.empty{grid-column:1/-1;padding:30px;text-align:center;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:16px}
+.err{margin:30px auto;max-width:640px;padding:18px;border:1px solid #f6c1c8;background:#fff5f6;border-radius:12px}
+.err code{background:#fff;padding:1px 5px;border-radius:4px;border:1px solid var(--line)}
+footer{max-width:1200px;margin:0 auto;padding:0 12px 28px;color:var(--muted);font-size:12.5px}
+@media (max-width:640px){.toolbar select{min-width:0;width:100%}.toolbar label{flex:1 1 140px}.toolbar .push{margin-left:0;width:100%}.toolbar .push .btn{width:100%}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Langkau ke kandungan</a>
-
 <header class="top">
   <div class="wrap">
-    <div class="badge-logo" aria-hidden="true">MSSM</div>
-    <div class="grow">
-      <h1>Dashboard TID – SSMPK Olahraga</h1>
-      <p id="subtitle">Memuatkan data…</p>
-    </div>
+    <div class="logo" aria-hidden="true">MSSM</div>
+    <div class="grow"><h1>Dashboard TID – SSMPK Olahraga</h1><p id="subtitle">Memuatkan data…</p></div>
     <div class="when" id="when"></div>
   </div>
 </header>
 
-<nav class="tabs" aria-label="Menu utama">
-  <ul id="tabs"></ul>
-</nav>
-
-<main id="main" tabindex="-1">
+<main id="main">
   <noscript><div class="err">Halaman ini memerlukan JavaScript untuk dipaparkan.</div></noscript>
   <div id="loading" class="empty" role="status">Memuatkan data…</div>
-  <section class="view" id="view-ringkasan" data-view="ringkasan" hidden></section>
-  <section class="view" id="view-peserta" data-view="peserta" hidden></section>
-  <section class="view" id="view-jadual" data-view="jadual" hidden></section>
-  <section class="view" id="view-keputusan" data-view="keputusan" hidden></section>
-  <section class="view" id="view-rekod-baru" data-view="rekod-baru" hidden></section>
+  <section id="app" hidden>
+    <div class="toolbar">
+      <label>Umur<select id="f-umur"></select></label>
+      <label>Jantina<select id="f-jantina"></select></label>
+      <label>Negeri<select id="f-negeri"></select></label>
+      <label>Kategori<select id="f-kategori"></select></label>
+      <button class="btn" id="f-reset" type="button">Set semula</button>
+      <span class="push"><button class="btn pri" id="f-xls" type="button">⬇ Eksport Excel</button></span>
+    </div>
+    <div class="count" id="count" aria-live="polite"></div>
+    <div class="cards" id="cards"></div>
+  </section>
 </main>
-
 <footer id="foot"></footer>
-
-<dialog id="dlg" aria-labelledby="dlg-title"></dialog>
 
 <script>
 "use strict";
-/* ============ utiliti ============ */
-const $  = (s, r=document) => r.querySelector(s);
-const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const $ = (s, r=document) => r.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const norm = s => String(s ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const MON = ["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"];
-const HARI = {ISNIN:"Isnin", SELASA:"Selasa", RABU:"Rabu"};
-const fmtDate = iso => { if(!iso) return "-"; const [y,m,d] = iso.split("-"); return `${+d} ${MON[+m-1]} ${y}`; };
-const fmtDT = iso => { if(!iso) return ""; const [d,t] = iso.split("T"); return `${fmtDate(d)} ${t.slice(0,5)}`; };
-const kedText = f => f.ked ? `Ked. ${f.ked}` : (f.catatan && f.catatan!=="RBK" ? f.catatan : "-");
-const chipCls = c => c==="RBK" ? "rbk" : /^(DQ|DNF|DNS|NM|TA)$/.test(c) ? "bad" : "";
-const initials = n => String(n||"?").split(/\s+/).filter(w=>!/^(BIN|BINTI|A\/L|A\/P|ANAK|@)$/i.test(w)).slice(0,2).map(w=>w[0]).join("").toUpperCase();
-const jantina = k => { const c = String(k||"").replace(/\d+$/,"").slice(-1); return c==="L" ? "Lelaki" : c==="P" ? "Perempuan" : "-"; };
-const yes = '<span class="chip ok">Lengkap</span>', no = '<span class="chip warn">Tidak lengkap</span>';
-const uniq = a => Array.from(new Set(a)).filter(Boolean);
-const sortBy = (arr, key, dir=1) => arr.slice().sort((a,b)=>{
-  const x=a[key], y=b[key];
-  if(x==null && y==null) return 0; if(x==null) return 1; if(y==null) return -1;
-  return (typeof x==="number" && typeof y==="number" ? x-y : String(x).localeCompare(String(y),"ms",{numeric:true}))*dir;
-});
-const debounce = (fn, ms=180) => { let t; return (...a)=>{ clearTimeout(t); t=setTimeout(()=>fn(...a), ms); }; };
-const options = (list, all="Semua") => `<option value="">${all}</option>` + list.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("");
+const fmtDT = iso => { const [d,t] = String(iso||"").split("T"); if(!d) return ""; const [y,m,dd] = d.split("-"); return `${+dd} ${MON[+m-1]} ${y} ${(t||"").slice(0,5)}`; };
+const uniq = a => Array.from(new Set(a)).filter(v => v !== null && v !== undefined && v !== "");
+const options = (items, all="Semua") => `<option value="">${all}</option>` + items.map(([v,l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("");
+const initials = n => String(n||"?").split(/\s+/).filter(w => !/^(BIN|BINTI|A\/L|A\/P|ANAK|@)$/i.test(w)).slice(0,2).map(w => w[0]).join("").toUpperCase();
+const jantinaOf = k => { const c = String(k||"").replace(/\d+$/,"").slice(-1); return c==="L" ? "Lelaki" : c==="P" ? "Perempuan" : "-"; };
+const negeriName = t => String(t||"").split(" ").map(w => w==="WP" ? w : w.charAt(0)+w.slice(1).toLowerCase()).join(" ");
+const fmtIC = s => /^\d{12}$/.test(s||"") ? `${s.slice(0,6)}-${s.slice(6,8)}-${s.slice(8)}` : (s || "-");
+const direct = h => /KE ACARA AKHIR/i.test(h.rekod || "");   // layak terus ke acara akhir (catatan TA)
+const evKind = n => /^4 X/.test(n) ? "relay" : /^LOMPAT/.test(n) ? "jump" : /^(LONTAR|LEMPAR|REJAM)/.test(n) ? "throw" : "run";
+const shortEv = (n, kat) => { n = String(n||""); if(kat && n.endsWith(" "+kat)) return n.slice(0, -kat.length-1); return n.replace(/\s+(?:B[PDL][A-Z0-9\/]*|PH[LP]|KERDIL[A-Z\/]*)$/, ""); };
+const layakTxt = l => l ? (/^q$/i.test(l) || l==="LAYAK" ? "Q" : l) : "";
 
 /* gambar rosak -> ganti dengan inisial */
 document.addEventListener("error", e => {
   const t = e.target;
-  if(t && t.tagName==="IMG" && t.dataset.fb){
-    const s = document.createElement("span");
-    s.className = "ava"; s.textContent = t.dataset.fb; s.setAttribute("aria-hidden","true");
-    t.replaceWith(s);
+  if(t && t.tagName === "IMG" && t.dataset.fb){
+    const s = document.createElement("span"); s.className = "ava"; s.textContent = t.dataset.fb; s.setAttribute("aria-hidden","true"); t.replaceWith(s);
   }
 }, true);
-
-/* ============ keadaan & indeks ============ */
-const S = {};
-async function loadJSON(u){
-  const r = await fetch(u, {cache:"no-cache"});
-  if(!r.ok) throw new Error(`${u}: HTTP ${r.status}`);
-  return r.json();
-}
-
-const negeriName = t => String(t||"").split(" ").map(w => w==="WP" ? w : w.charAt(0)+w.slice(1).toLowerCase()).join(" ");
-function buildIndex(){
-  const D = S.data, R = S.rek;
-  S.jadual = R.jadual;
-  S.evInfo = new Map(R.jadual.map(j => [j.noAcara, j]));
-  S.groups = new Map();          // keputusan peringkat AKHIR (tab Keputusan Akhir)
-  const allBlocks = new Map();   // semua peringkat (separuh akhir & akhir)
-  R.keputusan.forEach(k => {
-    if(!allBlocks.has(k.noAcara)) allBlocks.set(k.noAcara, []);
-    allBlocks.get(k.noAcara).push(k);
-    if(k.peringkat === "AKHIR"){ if(!S.groups.has(k.noAcara)) S.groups.set(k.noAcara, []); S.groups.get(k.noAcara).push(k); }
-  });
-  // pencapaian dipadankan melalui no. badan
-  const byB = new Map();
-  const push = (b, o) => { if(!byB.has(b)) byB.set(b, []); byB.get(b).push(o); };
-  const base = no => { const j = S.evInfo.get(no) || {}; return {noAcara:no, namaAcara:j.namaAcara, hari:j.hari, tarikh:j.tarikh, masa:j.masa, mula:j.mula, jenis:j.jenis}; };
-  R.keputusan.forEach(k => {
-    if(k.jenis === "INDIVIDU") k.keputusan.forEach(r => push(r.noBadan, {...base(k.noAcara), peringkat:k.peringkat, saringan:k.saringan, ked:r.ked || null, rekod:r.rekod, layak:r.layak || null, catatan:r.catatan}));
-  });
-  S.P = D.peserta.map(p => {
-    const hasil = (byB.get(p.noBadan) || []).slice();
-    // acara pasukan (relay): keputusan hanya menyenaraikan pasukan, jadi kedudukan diambil daripada rekod peserta
-    p.acara.forEach(a => {
-      const blk = (allBlocks.get(a.noAcara) || []).find(b => b.jenis === "PASUKAN" && b.peringkat === a.peringkat);
-      if(!blk) return;
-      const row = blk.keputusan.find(r => r.kodPasukan === p.kodPasukan && (r.ked || null) === (a.ked || null) && r.rekod === a.rekod);
-      hasil.push({...base(a.noAcara), peringkat:blk.peringkat, saringan:blk.saringan, ked:a.ked || null, rekod:a.rekod, layak:row ? row.layak : null, catatan:row ? row.catatan : null});
-    });
-    hasil.sort((x,y) => (x.tarikh||"").localeCompare(y.tarikh||"") || (x.mula||"").localeCompare(y.mula||"") || x.noAcara - y.noAcara);
-    const finals = hasil.filter(h => h.peringkat === "AKHIR");
-    return {...p, hasil, finals, nFinal:finals.length, jantina:jantina(p.kategori), negeri:negeriName(p.namaPasukan), tahunLahir:+String(p.tarikhLahir).slice(0,4),
-      _s: norm([p.nama,p.noBadan,p.noIc,p.sekolah,p.namaPasukan,p.kategori,p.kaum,p.noKadOku,p.idPeserta,p.username,
-                ...hasil.map(f => `${f.noAcara} ${f.namaAcara}`)].join(" "))};
-  });
-  S.byBadan = new Map(S.P.map(p => [p.noBadan, p]));
-  S.teams = R.pasukan.map(p => p.nama);
-}
-
-/* ============ penghala ============ */
-const VIEWS = {
-  "peserta":         {label:"Peserta",         init:initPeserta},
-  "ringkasan":       {label:"Ringkasan",       init:initRingkasan},
-  "jadual":          {label:"Jadual",          init:initJadual},
-  "keputusan":       {label:"Keputusan Akhir", init:initKeputusan},
-  "rekod-baru":      {label:"Rekod Baru",      init:initRekodBaru},
-};
-function route(){
-  if(!S.ready) return;
-  const [name, qs] = location.hash.replace(/^#\/?/, "").split("?");
-  const v = VIEWS[name] ? name : "peserta";
-  const params = new URLSearchParams(qs || "");
-  $$(".view").forEach(s => s.hidden = s.dataset.view !== v);
-  $$("#tabs a").forEach(a => a.getAttribute("href") === "#/"+v ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
-  const sec = $("#view-"+v);
-  if(!sec.dataset.ready){ VIEWS[v].init(sec); sec.dataset.ready = "1"; }
-  if(VIEWS[v].show) VIEWS[v].show(sec, params);
-  document.title = `${VIEWS[v].label} – Dashboard TID – SSMPK Olahraga`;
-  window.scrollTo({top:0});
-}
-window.addEventListener("hashchange", route);
-
-/* ============ pemuatan ============ */
-(async function main(){
-  try{
-    const [data, rek] = await Promise.all([loadJSON("data.json"), loadJSON("rekod.json")]);
-    S.data = data; S.rek = rek; buildIndex();
-    $("#tabs").innerHTML = Object.entries(VIEWS).map(([k,v]) => `<li><a href="#/${k}">${v.label}</a></li>`).join("");
-    $("#subtitle").textContent = `${rek.meta.nama} · ${fmtDate(rek.meta.tarikh[0])} – ${fmtDate(rek.meta.tarikh[2])}`;
-    $("#when").textContent = `Data peserta dieksport ${fmtDT(data.meta.tarikhExport)}`;
-    $("#foot").innerHTML = `Kod pertandingan: ${esc(data.meta.kod)} · Sumber: ${esc(rek.meta.sumber)}; ${esc(data.meta.sumber)}.`;
-    $("#loading").remove();
-    S.ready = true; route();
-  }catch(e){
-    console.error(e);
-    $("#loading").outerHTML = `<div class="err" role="alert"><b>Data tidak dapat dimuatkan.</b><p>Pastikan <code>data.json</code> dan <code>rekod.json</code> berada dalam folder yang sama dengan <code>index.html</code>, dan halaman dibuka melalui pelayan web (cth. GitHub Pages), bukan dengan membuka fail terus (<code>file://</code>).</p><p class="sub">${esc(e.message)}</p></div>`;
-  }
-})();
-
-/* ============ komponen kecil ============ */
-function pager(state, total, onChange, host, sizes=[25,50,100,200]){
-  const pages = Math.max(1, Math.ceil(total / state.size));
-  state.page = Math.min(state.page, pages);
-  host.innerHTML = `<div class="grp"><button class="btn" data-a="prev" ${state.page<=1?"disabled":""}>‹ Sebelum</button>
-    <span aria-live="polite">Halaman ${state.page} / ${pages}</span>
-    <button class="btn" data-a="next" ${state.page>=pages?"disabled":""}>Seterusnya ›</button></div>
-    <label class="grp sub">Baris setiap halaman
-      <select data-a="size" aria-label="Baris setiap halaman">${sizes.map(n=>`<option ${n===state.size?"selected":""}>${n}</option>`).join("")}</select></label>`;
-  host.onclick = e => { const a = e.target.closest("button")?.dataset.a; if(!a) return; state.page += a==="next" ? 1 : -1; onChange(); };
-  host.onchange = e => { if(e.target.dataset.a==="size"){ state.size = +e.target.value; state.page = 1; onChange(); } };
-}
-function sortHeader(cols, state){
-  return cols.map(c => c.k
-    ? `<th scope="col" class="${c.cls||""}" aria-sort="${state.key===c.k ? (state.dir>0?"ascending":"descending") : "none"}"><button type="button" data-sort="${c.k}">${c.t}</button></th>`
-    : `<th scope="col" class="${c.cls||""}">${c.t}</th>`).join("");
-}
-function bindSort(table, state, onChange){
-  table.addEventListener("click", e => {
-    const b = e.target.closest("[data-sort]"); if(!b) return;
-    const k = b.dataset.sort; state.dir = state.key===k ? -state.dir : 1; state.key = k; state.page = 1; onChange();
-  });
-}
-
-/* ============ 1. RINGKASAN ============ */
-function initRingkasan(sec){
-  const R = S.rek, D = S.data, st = R.statistik;
-  const P = S.P;
-  const lengkap = P.filter(p => p.statusData==="LENGKAP").length;
-  const dokumen = P.filter(p => p.dokumen).length;
-  const rbkTeam = {};
-  R.rekodBaru.forEach(r => rbkTeam[r.pasukan] = (rbkTeam[r.pasukan]||0) + 1);
-  const bars = (items, max) => `<div class="bars">${items.map(([l,v]) => `<div class="bar"><span class="lbl" title="${esc(l)}">${esc(l)}</span><span aria-hidden="true"><i style="width:${max?Math.max(2,v/max*100):0}%"></i></span><span>${v}</span></div>`).join("")}</div>`;
-  const teams = R.pasukan.slice().sort((a,b)=>b.peserta-a.peserta).map(p => [p.nama, p.peserta]);
-  const kaum = Object.entries(D.statistikKaum).sort((a,b)=>b[1]-a[1]);
-  const kaumTop = kaum.slice(0,7), lain = kaum.slice(7).reduce((s,x)=>s+x[1],0);
-  if(lain) kaumTop.push(["Kaum lain (gabungan)", lain]);
-  const rbk = Object.entries(rbkTeam).sort((a,b)=>b[1]-a[1]);
-  const perHari = Object.entries(HARI).map(([k,l],i) => [`${l}, ${fmtDate(R.meta.tarikh[i]).replace(/ \d{4}$/,"")}`, [...S.groups.values()].filter(b => b[0].hari===k).length]);
-  const nFin = P.filter(p => p.nFinal).length;
-  const kat = Object.entries(P.reduce((m,p)=>(m[p.kategori]=(m[p.kategori]||0)+1,m),{})).sort((a,b)=>b[1]-a[1]);
-  sec.innerHTML = `
-  <h2>Ringkasan</h2>
-  <div class="grid stats">
-    <div class="card stat"><b>${st.pasukan}</b><span>Pasukan</span></div>
-    <div class="card stat g"><b>${st.peserta}</b><span>Peserta</span></div>
-    <div class="card stat t"><b>${st.pegawai}</b><span>Pegawai</span></div>
-    <div class="card stat y"><b>${S.groups.size}</b><span>Acara peringkat akhir</span></div>
-    <div class="card stat"><b>${st.kategori}</b><span>Kategori</span></div>
-    <div class="card stat r"><b>${st.rekodBaru.RBK}</b><span>Rekod baru (RBK)</span></div>
-  </div>
-  <div class="grid cols-2" style="margin-top:12px">
-    <div class="card"><h3>Acara peringkat akhir mengikut hari</h3>${bars(perHari, Math.max(...perHari.map(x=>x[1])))}</div>
-    <div class="card"><h3>Peserta mengikut pasukan</h3>${bars(teams, Math.max(...teams.map(t=>t[1])))}</div>
-    <div class="card"><h3>Rekod baru (RBK) mengikut pasukan</h3>${bars(rbk, rbk[0]?.[1]||1)}</div>
-    <div class="card"><h3>Peserta mengikut kaum</h3>${bars(kaumTop, kaumTop[0][1])}</div>
-    <div class="card"><h3>Peserta mengikut kategori</h3>${bars(kat, kat[0][1])}</div>
-    <div class="card"><h3>Status data peserta</h3>
-      <div class="pad"><dl class="kv">
-        <dt>Ada keputusan peringkat akhir</dt><dd>${nFin} daripada ${P.length}</dd>
-        <dt>Data lengkap</dt><dd>${lengkap} daripada ${P.length} ${lengkap===P.length?yes:""}</dd>
-        <dt>Data tidak lengkap</dt><dd>${P.length-lengkap} ${P.length-lengkap?no:""}</dd>
-        <dt>Dokumen dimuat naik</dt><dd>${dokumen} daripada ${P.length}</dd>
-        <dt>Gambar</dt><dd>${P.filter(p=>p.gambar).length} daripada ${P.length}</dd>
-        <dt>Tarikh pertandingan</dt><dd>${esc(R.meta.tarikh.map(fmtDate).join(", "))}</dd>
-      </dl></div></div>
-  </div>`;
-}
 
 /* ============ penjana XLSX (tanpa pustaka luar) ============ */
 const CRC = (() => { const t = new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c = c&1 ? 0xEDB88320 ^ (c>>>1) : c>>>1; t[n]=c>>>0; } return t; })();
@@ -463,318 +178,117 @@ function download(blob, name){
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
 }
 
-/* ============ 2. PESERTA (kad + penapis + eksport) ============ */
-const evKind = n => /^4 X/.test(n) ? "relay" : /^LOMPAT/.test(n) ? "jump" : /^(LONTAR|LEMPAR|REJAM)/.test(n) ? "throw" : "run";
-const shortEv = (n, kat) => { n = String(n||""); if(kat && n.endsWith(" "+kat)) return n.slice(0, -kat.length-1); return n.replace(/\s+(?:B[PDL][A-Z0-9\/]*|PH[LP]|KERDIL[A-Z\/]*)$/, ""); };
-const direct = h => /KE ACARA AKHIR/i.test(h.rekod || "");   // layak terus ke acara akhir (catatan TA)
-const layakTxt = l => l ? (/^q$/i.test(l) || l==="LAYAK" ? "Q" : l) : "";
+
+/* ============ data ============ */
+const S = {};
+async function loadJSON(u){ const r = await fetch(u, {cache:"no-cache"}); if(!r.ok) throw new Error(`${u}: HTTP ${r.status}`); return r.json(); }
+
+function build(data, rek){
+  const meta = new Map(), byB = new Map(), relay = new Map();
+  const push = (b, o) => { if(!byB.has(b)) byB.set(b, []); byB.get(b).push(o); };
+  rek.keputusan.forEach(k => {
+    if(!meta.has(k.noAcara)) meta.set(k.noAcara, {tarikh:k.tarikh, mula:k.mula, namaAcara:k.namaAcara});
+    if(k.jenis === "INDIVIDU"){
+      k.keputusan.forEach(r => push(r.noBadan, {noAcara:k.noAcara, namaAcara:k.namaAcara, peringkat:k.peringkat, saringan:k.saringan, ked:r.ked || null, rekod:r.rekod, layak:r.layak || null, catatan:r.catatan}));
+    } else {
+      const key = k.noAcara + "|" + k.peringkat;
+      if(!relay.has(key)) relay.set(key, []); relay.get(key).push(k);
+    }
+  });
+  return data.peserta.map(p => {
+    const hasil = (byB.get(p.noBadan) || []).slice();
+    // acara pasukan (relay): keputusan hanya menyenaraikan pasukan, jadi kedudukan diambil daripada rekod peserta
+    p.acara.forEach(a => {
+      const blocks = relay.get(a.noAcara + "|" + a.peringkat); if(!blocks) return;
+      let hit = null;
+      for(const b of blocks){ const r = b.keputusan.find(r => r.kodPasukan === p.kodPasukan && (r.ked || null) === (a.ked || null) && r.rekod === a.rekod); if(r){ hit = {b, r}; break; } }
+      const b0 = hit ? hit.b : blocks[0];
+      hasil.push({noAcara:a.noAcara, namaAcara:b0.namaAcara, peringkat:a.peringkat, saringan:hit ? hit.b.saringan : null, ked:a.ked || null, rekod:a.rekod, layak:hit ? hit.r.layak : null, catatan:hit ? hit.r.catatan : null});
+    });
+    const m = n => meta.get(n) || {};
+    hasil.sort((x,y) => (m(x.noAcara).tarikh||"").localeCompare(m(y.noAcara).tarikh||"") || (m(x.noAcara).mula||"").localeCompare(m(y.noAcara).mula||"") || x.noAcara - y.noAcara);
+    return {...p, hasil, jantina:jantinaOf(p.kategori), negeri:negeriName(p.namaPasukan), tahunLahir:String(p.tarikhLahir).slice(0,4)};
+  });
+}
+
+/* ============ kad ============ */
 function chipHTML(h, p){
-  if(direct(h)) return `<span class="evc ${evKind(h.namaAcara)}" title="${esc(h.namaAcara)} · layak terus ke acara akhir">${esc(shortEv(h.namaAcara, p.kategori))}<span class="pill q">Terus ke akhir</span></span>`;
-  const pill = h.ked ? `<span class="pill r${h.ked<=3?h.ked:"x"}">Ke-${h.ked}</span>` : `<span class="pill bad">${esc(h.catatan && h.catatan!=="RBK" ? h.catatan : "-")}</span>`;
-  const q = h.layak ? `<span class="pill q" title="Layak ke peringkat seterusnya (${esc(h.layak)})">${esc(layakTxt(h.layak))}</span>` : "";
-  const rbk = h.catatan==="RBK" ? '<span class="pill rbk" title="Rekod baru kejohanan">RBK</span>' : "";
-  return `<span class="evc ${evKind(h.namaAcara)}" title="${esc(h.namaAcara)} · ${esc(h.rekod||"-")}${h.saringan?" · saringan "+esc(h.saringan):""}">${esc(shortEv(h.namaAcara, p.kategori))}${pill}${q}${rbk}</span>`;
+  const nm = esc(shortEv(h.namaAcara, p.kategori));
+  if(direct(h)) return `<span class="evc ${evKind(h.namaAcara)}" title="${esc(h.namaAcara)} · layak terus ke acara akhir">${nm}<span class="pill q">Terus ke akhir</span></span>`;
+  const pill = h.ked ? `<span class="pill r${h.ked<=3 ? h.ked : "x"}">Ke-${h.ked}</span>` : `<span class="pill bad">${esc(h.catatan && h.catatan!=="RBK" ? h.catatan : "-")}</span>`;
+  const q = h.layak ? `<span class="pill q" title="Layak ke peringkat seterusnya">${esc(layakTxt(h.layak))}</span>` : "";
+  const rbk = h.catatan === "RBK" ? '<span class="pill rbk" title="Rekod baru kejohanan">RBK</span>' : "";
+  return `<span class="evc ${evKind(h.namaAcara)}" title="${esc(h.namaAcara)} · ${esc(h.rekod||"-")}${h.saringan ? " · saringan "+esc(h.saringan) : ""}">${nm}${pill}${q}${rbk}</span>`;
 }
 function cardHTML(p){
-  const sa = p.hasil.filter(h => h.peringkat==="SEPARUH AKHIR"), ak = p.hasil.filter(h => h.peringkat==="AKHIR");
-  const line = (lbl, arr) => `<div class="stg"><span class="stg-l">${lbl}</span>${arr.length ? arr.map(h => chipHTML(h,p)).join("") : '<span class="sub">–</span>'}</div>`;
+  const line = (lbl, arr) => `<div class="stg"><span class="stg-l">${lbl}</span>${arr.length ? arr.map(h => chipHTML(h, p)).join("") : '<span class="sub">–</span>'}</div>`;
   const ini = initials(p.nama);
   return `<article class="pcard" aria-label="${esc(p.nama)}">
     <div class="ph">
-      ${p.gambar ? `<img class="pimg" loading="lazy" referrerpolicy="no-referrer" src="${esc(p.gambar)}" alt="Gambar ${esc(p.nama)}" data-fb="${esc(ini)}" data-open="${esc(p.noBadan)}">` : `<span class="ava" data-open="${esc(p.noBadan)}">${esc(ini)}</span>`}
+      ${p.gambar ? `<img class="pimg" loading="lazy" referrerpolicy="no-referrer" src="${esc(p.gambar)}" alt="Gambar ${esc(p.nama)}" data-fb="${esc(ini)}">` : `<span class="ava" aria-hidden="true">${esc(ini)}</span>`}
       <div class="pi">
-        <div class="bd"><span class="b b-no">${esc(p.noBadan)}</span><span class="b ${p.jantina==="Perempuan"?"b-p":"b-l"}">${esc(p.jantina.toUpperCase())}</span></div>
-        <h3 class="pn" data-open="${esc(p.noBadan)}">${esc(p.nama)}</h3>
-        <div class="pm">${esc(p.negeri)} · ${esc(p.kategori)} · Lahir ${p.tahunLahir} · ${p.umur} thn</div>
+        <div class="bd"><span class="b b-no">${esc(p.noBadan)}</span><span class="b ${p.jantina==="Perempuan" ? "b-p" : "b-l"}">${esc(p.jantina.toUpperCase())}</span></div>
+        <h3 class="pn">${esc(p.nama)}</h3>
+        <div class="pm">${esc(p.negeri)} · ${esc(p.kategori)} · Lahir ${esc(p.tahunLahir)} · ${p.umur} thn</div>
+        <div class="pm">No. KP: ${esc(fmtIC(p.noIc))}</div>
+        <div class="pm">No. Kad OKU: ${esc(p.noKadOku || "-")}</div>
       </div>
     </div>
-    ${line("Separuh akhir", sa)}${line("Akhir", ak)}
+    ${line("Separuh akhir", p.hasil.filter(h => h.peringkat === "SEPARUH AKHIR"))}
+    ${line("Akhir", p.hasil.filter(h => h.peringkat === "AKHIR"))}
     <div class="note"><b>Catatan:</b> ${esc(p.sekolah || "-")}</div>
-    <div class="pa"><button type="button" class="btn pri" data-open="${esc(p.noBadan)}">Butiran</button>${p.dokumen ? `<a class="btn dok" href="${esc(p.dokumen)}" target="_blank" rel="noopener noreferrer">Dokumen</a>` : ""}</div>
   </article>`;
 }
 
-function exportPeserta(rows, st){
+/* ============ eksport Excel ============ */
+function exportExcel(rows, f){
   const d = new Date(), pad = n => String(n).padStart(2,"0");
   const stamp = `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}`;
   const dmy = iso => { const [y,m,dd] = String(iso).split("-"); return `${dd}/${m}/${y}`; };
   const kedS = h => h.ked ? `Ke-${h.ked}` : (h.catatan && h.catatan!=="RBK" ? h.catatan : "-");
-  const txt = (arr, p) => arr.map(h => direct(h) ? `${shortEv(h.namaAcara,p.kategori)}: Terus ke acara akhir` : `${shortEv(h.namaAcara,p.kategori)}: ${kedS(h)}${h.rekod?` (${h.rekod})`:""}${h.layak?` ${layakTxt(h.layak)}`:""}${h.catatan==="RBK"?" RBK":""}`).join("\n");
-  const sPeserta = [["Bil","Nama","No. Badan","Jantina","Umur","Tarikh Lahir","Kategori","Negeri","Catatan (Sekolah / Institusi)","Pencapaian Separuh Akhir","Pencapaian Akhir"]];
-  const sKeputusan = [["Nama","No. Badan","Negeri","Kategori","No. Acara","Acara","Peringkat","Hari","Rekod","Kedudukan","Layak","Catatan"]];
-  rows.forEach((p,i) => {
-    sPeserta.push([i+1, p.nama, p.noBadan, p.jantina, p.umur, dmy(p.tarikhLahir), p.kategori, p.negeri, p.sekolah || "",
-      txt(p.hasil.filter(h=>h.peringkat==="SEPARUH AKHIR"), p), txt(p.hasil.filter(h=>h.peringkat==="AKHIR"), p)]);
-    p.hasil.forEach(h => sKeputusan.push([p.nama, p.noBadan, p.negeri, p.kategori, h.noAcara, h.namaAcara, h.peringkat, HARI[h.hari] || "", direct(h) ? "" : (h.rekod || ""), h.ked || "", direct(h) ? "Terus ke acara akhir" : layakTxt(h.layak), direct(h) ? "" : (h.catatan || "")]));
-  });
-  const fl = [["Carian",st.q],["Umur",st.umur ? st.umur+" tahun" : ""],["Jantina",st.jantina],["Negeri",st.negeri ? negeriName(st.negeri) : ""],["Kategori",st.kategori]].filter(x => x[1]);
-  const info = [["Dashboard TID – SSMPK Olahraga",""],["Kejohanan",S.rek.meta.nama],["Kod pertandingan",S.rek.meta.kod],["Tarikh eksport",`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`],
-    ["Jumlah peserta dieksport",rows.length],["Jumlah keseluruhan peserta",S.P.length],["",""],["Penapis aktif",fl.length ? "" : "Tiada (semua peserta)"], ...fl];
-  const blob = makeXlsx([
-    {name:"Peserta", rows:sPeserta, header:true, freeze:true, filter:true, widths:[6,38,11,11,7,13,11,16,40,46,46], wrap:[9,10]},
-    {name:"Keputusan", rows:sKeputusan, header:true, freeze:true, filter:true, widths:[38,11,16,11,10,26,16,10,11,11,8,10]},
-    {name:"Maklumat", rows:info, widths:[30,60]},
-  ]);
-  const slug = [st.negeri, st.kategori, st.jantina, st.umur ? st.umur+"thn" : ""].filter(Boolean).join("-").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-  download(blob, `peserta_${S.rek.meta.kod}${slug?"_"+slug:""}_${stamp}.xlsx`);
+  const txt = (arr, p) => arr.map(h => direct(h) ? `${shortEv(h.namaAcara,p.kategori)}: Terus ke acara akhir`
+      : `${shortEv(h.namaAcara,p.kategori)}: ${kedS(h)}${h.rekod ? ` (${h.rekod})` : ""}${h.layak ? ` ${layakTxt(h.layak)}` : ""}${h.catatan==="RBK" ? " RBK" : ""}`).join("\n");
+  const sheet = [["Bil","Nama","No. IC","No. Kad OKU","No. Badan","Jantina","Umur","Tarikh Lahir","Kategori","Negeri","Catatan (Sekolah / Institusi)","Pencapaian Separuh Akhir","Pencapaian Akhir","Pautan Gambar"]];
+  rows.forEach((p,i) => sheet.push([i+1, p.nama, fmtIC(p.noIc), p.noKadOku || "", p.noBadan, p.jantina, p.umur, dmy(p.tarikhLahir), p.kategori, p.negeri, p.sekolah || "",
+    txt(p.hasil.filter(h => h.peringkat==="SEPARUH AKHIR"), p), txt(p.hasil.filter(h => h.peringkat==="AKHIR"), p), p.gambar || ""]));
+  const blob = makeXlsx([{name:"Peserta", rows:sheet, header:true, freeze:true, filter:true, widths:[6,38,16,18,11,11,7,13,11,16,40,46,46,50], wrap:[11,12]}]);
+  const slug = [f.negeri, f.kategori, f.jantina, f.umur ? f.umur+"thn" : ""].filter(Boolean).join("-").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  download(blob, `peserta_${S.kod}${slug ? "_"+slug : ""}_${stamp}.xlsx`);
 }
 
-function initPeserta(sec){
-  const st = {q:"", umur:"", jantina:"", negeri:"", kategori:"", sort:"asal", page:1, size:24};
-  const ages = uniq(S.P.map(p => p.umur)).sort((a,b) => a-b);
-  const cats = uniq(S.P.map(p => p.kategori)).sort((a,b) => a.localeCompare(b,"ms",{numeric:true}));
-  sec.innerHTML = `<h2>Peserta</h2>
-  <div class="toolbar">
-    <label class="grow">Carian<input type="search" id="p-q" placeholder="Nama, no. badan, sekolah, acara…" autocomplete="off"></label>
-    <label>Umur<select id="p-u"><option value="">Semua</option>${ages.map(a=>`<option value="${a}">${a} tahun</option>`).join("")}</select></label>
-    <label>Jantina<select id="p-j">${options(["Lelaki","Perempuan"])}</select></label>
-    <label>Negeri<select id="p-t"><option value="">Semua</option>${S.teams.map(t=>`<option value="${esc(t)}">${esc(negeriName(t))}</option>`).join("")}</select></label>
-    <label>Kategori<select id="p-k">${options(cats)}</select></label>
-    <label>Isih<select id="p-s"><option value="asal">Asal (negeri)</option><option value="nama">Nama A–Z</option><option value="badan">No. badan</option><option value="umur">Umur</option><option value="negeri">Negeri</option></select></label>
-    <button class="btn" id="p-reset" type="button">Set semula</button>
-    <button class="btn pri" id="p-xls" type="button">⬇ Eksport Excel</button>
-  </div>
-  <div class="count" id="p-count" aria-live="polite"></div>
-  <div class="cards" id="p-cards"></div>
-  <div class="pager" id="p-pager"></div>`;
-  function filtered(){
-    const toks = norm(st.q).split(/\s+/).filter(Boolean);
-    const rows = S.P.filter(p => (!st.umur || p.umur === +st.umur) && (!st.jantina || p.jantina === st.jantina) && (!st.negeri || p.namaPasukan === st.negeri)
-      && (!st.kategori || p.kategori === st.kategori) && toks.every(t => p._s.includes(t)));
-    const key = {asal:null, nama:"nama", badan:"noBadan", umur:"umur", negeri:"namaPasukan"}[st.sort];
-    return key ? sortBy(rows, key) : rows;
-  }
+/* ============ penapis ============ */
+function init(){
+  const P = S.P, f = {umur:"", jantina:"", negeri:"", kategori:""};
+  $("#f-umur").innerHTML = options(uniq(P.map(p => p.umur)).sort((a,b) => a-b).map(a => [a, a+" tahun"]));
+  $("#f-jantina").innerHTML = options([["Lelaki","Lelaki"],["Perempuan","Perempuan"]]);
+  $("#f-negeri").innerHTML = options(S.teams.map(t => [t, negeriName(t)]));
+  $("#f-kategori").innerHTML = options(uniq(P.map(p => p.kategori)).sort((a,b) => a.localeCompare(b,"ms",{numeric:true})).map(k => [k,k]));
+  const filtered = () => P.filter(p => (!f.umur || p.umur === +f.umur) && (!f.jantina || p.jantina === f.jantina) && (!f.negeri || p.namaPasukan === f.negeri) && (!f.kategori || p.kategori === f.kategori));
   function render(){
-    const rows = filtered(), total = rows.length;
-    const start = (Math.min(st.page, Math.max(1, Math.ceil(total/st.size))) - 1) * st.size, view = rows.slice(start, start+st.size);
-    $("#p-cards", sec).innerHTML = view.map(cardHTML).join("") || `<div class="card empty">Tiada peserta sepadan dengan penapis.</div>`;
-    $("#p-count", sec).textContent = `Menunjukkan ${total ? start+1 : 0}–${start+view.length} daripada ${total} peserta (jumlah ${S.P.length})`;
-    const x = $("#p-xls", sec); x.disabled = !total; x.textContent = `⬇ Eksport Excel (${total})`;
-    pager(st, total, render, $("#p-pager", sec), [12,24,48,96]);
+    const rows = filtered();
+    $("#cards").innerHTML = rows.map(cardHTML).join("") || '<div class="empty">Tiada peserta sepadan dengan penapis.</div>';
+    $("#count").textContent = `${rows.length} daripada ${P.length} peserta`;
+    const x = $("#f-xls"); x.disabled = !rows.length; x.textContent = `⬇ Eksport Excel (${rows.length})`;
   }
-  const bind = (id, key) => $(id, sec).addEventListener("change", e => { st[key] = e.target.value; st.page = 1; render(); });
-  bind("#p-u","umur"); bind("#p-j","jantina"); bind("#p-t","negeri"); bind("#p-k","kategori"); bind("#p-s","sort");
-  $("#p-q", sec).addEventListener("input", debounce(e => { st.q = e.target.value; st.page = 1; render(); }));
-  $("#p-reset", sec).addEventListener("click", () => {
-    Object.assign(st, {q:"", umur:"", jantina:"", negeri:"", kategori:"", sort:"asal", page:1});
-    $$("input,select", $(".toolbar", sec)).forEach(x => x.value = x.id==="p-s" ? "asal" : ""); render();
-  });
-  $("#p-xls", sec).addEventListener("click", () => exportPeserta(filtered(), st));
-  $("#p-cards", sec).addEventListener("click", e => { const t = e.target.closest("[data-open]"); const p = t && S.byBadan.get(t.dataset.open); if(p) openPeserta(p); });
+  [["#f-umur","umur"],["#f-jantina","jantina"],["#f-negeri","negeri"],["#f-kategori","kategori"]].forEach(([id,k]) => $(id).addEventListener("change", e => { f[k] = e.target.value; render(); }));
+  $("#f-reset").addEventListener("click", () => { Object.keys(f).forEach(k => f[k] = ""); ["#f-umur","#f-jantina","#f-negeri","#f-kategori"].forEach(id => $(id).value = ""); render(); });
+  $("#f-xls").addEventListener("click", () => exportExcel(filtered(), f));
   render();
 }
 
-function mask(v, keep=4){ v = String(v||""); return v.length<=keep ? v : "•".repeat(v.length-keep) + v.slice(-keep); }
-function openPeserta(p){
-  const dlg = $("#dlg");
-  const ev = p.hasil.map(f => `<tr class="${f.peringkat==="AKHIR" && f.ked && f.ked<=3 ? "m"+f.ked : ""}">
-      <td class="num">${S.groups.has(f.noAcara) ? `<a href="#/keputusan?no=${f.noAcara}" data-close>${f.noAcara}</a>` : f.noAcara}</td>
-      <td>${esc(f.namaAcara)}<div class="sub">${f.hari?esc(HARI[f.hari]):""}${f.masa?` · ${esc(f.masa)}`:""}</div></td>
-      <td><span class="chip ${f.peringkat==="AKHIR"?"fin":"q"}">${esc(f.peringkat)}</span>${f.saringan?`<div class="sub">Saringan ${esc(f.saringan)}</div>`:""}</td>
-      <td><b>${direct(f) ? "-" : esc(f.rekod||"-")}</b></td><td class="num"><b>${f.ked || "-"}</b></td>
-      <td>${direct(f) ? '<span class="chip q">Layak terus ke acara akhir</span>' : [f.layak?`<span class="chip q">${esc(layakTxt(f.layak))}</span>`:"", f.catatan?`<span class="chip ${chipCls(f.catatan)}">${esc(f.catatan)}</span>`:""].filter(Boolean).join(" ") || "-"}</td></tr>`).join("");
-  dlg.innerHTML = `
-  <div class="dlg-h">
-    ${p.gambar?`<img referrerpolicy="no-referrer" src="${esc(p.gambar)}" alt="Gambar ${esc(p.nama)}" data-fb="${esc(initials(p.nama))}">`:`<span class="ava">${esc(initials(p.nama))}</span>`}
-    <div><h2 id="dlg-title">${esc(p.nama)}</h2><p>${esc(p.negeri)} · ${esc(p.noBadan)} · ${esc(p.kategori)}</p></div>
-    <button class="dlg-x" type="button" data-close aria-label="Tutup">✕</button>
-  </div>
-  <div class="dlg-b">
-    <dl class="kv">
-      <dt>Catatan (sekolah)</dt><dd>${esc(p.sekolah||"-")}</dd>
-      <dt>Jantina</dt><dd>${esc(p.jantina)}</dd>
-      <dt>Tarikh lahir / umur</dt><dd>${fmtDate(p.tarikhLahir)} · ${p.umur ?? "-"} tahun</dd>
-      <dt>Kaum</dt><dd>${esc(p.kaum||"-")}</dd>
-      <dt>ID peserta</dt><dd>${p.idPeserta}</dd>
-      <dt>No. IC</dt><dd><span class="mask" data-secret="${esc(p.noIc)}">${esc(mask(p.noIc))}</span></dd>
-      <dt>No. kad OKU</dt><dd><span class="mask" data-secret="${esc(p.noKadOku||"-")}">${esc(mask(p.noKadOku||"-"))}</span></dd>
-      <dt>Emel</dt><dd>${esc(p.email||"-")}</dd>
-      <dt>Pembaca skrin</dt><dd>${p.screenReader?"Ya":"Tidak"}</dd>
-      <dt>Status data</dt><dd>${p.statusData==="LENGKAP"?yes:no}${p.jumlahKosong?` (${p.jumlahKosong} medan kosong)`:""}</dd>
-      <dt>Dokumen</dt><dd>${p.dokumen?`<a href="${esc(p.dokumen)}" target="_blank" rel="noopener noreferrer">Buka dokumen</a>`:"Tiada"}</dd>
-    </dl>
-    <button class="btn" type="button" id="reveal">Papar no. IC &amp; kad OKU</button>
-    <h3 style="margin:16px 0 8px;color:var(--navy)">Pencapaian separuh akhir &amp; akhir (${p.hasil.length})</h3>
-    ${p.hasil.length ? `<div class="tbl-wrap"><table><thead><tr><th class="num">No</th><th>Acara</th><th>Peringkat</th><th>Rekod</th><th class="num">Ked.</th><th>Catatan</th></tr></thead><tbody>${ev}</tbody></table></div>` : `<p class="sub">Tiada keputusan direkodkan untuk peserta ini.</p>`}
-    <p class="sub" style="margin-top:8px">Keputusan dipadankan melalui no. badan ${esc(p.noBadan)}. Kedudukan separuh akhir ialah kedudukan dalam saringan masing-masing; Q/q = layak ke peringkat seterusnya.</p>
-  </div>`;
-  let shown = false;
-  $("#reveal", dlg).onclick = e => {
-    shown = !shown;
-    $$("[data-secret]", dlg).forEach(s => s.textContent = shown ? s.dataset.secret : mask(s.dataset.secret));
-    e.target.textContent = shown ? "Sembunyi no. IC & kad OKU" : "Papar no. IC & kad OKU";
-  };
-  dlg.showModal();
-}
-document.addEventListener("click", e => {
-  const dlg = $("#dlg");
-  if(e.target === dlg) dlg.close();                       // klik latar
-  if(e.target.closest("[data-close]") && dlg.open) dlg.close();
-});
-
-/* ============ 3. JADUAL ============ */
-function initJadual(sec){
-  const st = {hari:"", q:"", kategori:"", peringkat:"", jenis:""};
-  const cats = uniq(S.jadual.map(j=>j.kategori)).sort();
-  sec.innerHTML = `<h2>Jadual kejohanan</h2>
-  <div class="toolbar">
-    <div class="seg" role="group" aria-label="Hari" id="j-hari">
-      ${[["","Semua"],["ISNIN","Isnin 23/11"],["SELASA","Selasa 24/11"],["RABU","Rabu 25/11"]].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${v===""}">${l}</button>`).join("")}
-    </div>
-    <label class="grow">Carian<input type="search" id="j-q" placeholder="No. acara atau nama acara…" autocomplete="off"></label>
-    <label>Kategori<select id="j-k">${options(cats)}</select></label>
-    <label>Peringkat<select id="j-p">${options(["AKHIR","SEPARUH AKHIR"])}</select></label>
-    <label>Jenis<select id="j-j">${options(["INDIVIDU","PASUKAN"])}</select></label>
-  </div>
-  <div class="count" id="j-count" aria-live="polite"></div>
-  <div class="tbl-wrap"><table><thead><tr><th class="num">No</th><th>Masa</th><th>Nama acara</th><th>Kategori</th><th>Gabung kategori</th><th>Peringkat</th><th>Acara seterusnya</th><th>Jenis</th><th>Keputusan akhir</th></tr></thead><tbody id="j-body"></tbody></table></div>`;
-  function render(){
-    const toks = norm(st.q).split(/\s+/).filter(Boolean);
-    const rows = S.jadual.filter(j => (!st.hari||j.hari===st.hari) && (!st.kategori||j.kategori===st.kategori) && (!st.peringkat||j.peringkat===st.peringkat) && (!st.jenis||j.jenis===st.jenis)
-      && toks.every(t => norm(j.noAcara+" "+j.namaAcara).includes(t)));
-    let last = "";
-    $("#j-body",sec).innerHTML = rows.map(j => {
-      const hd = (j.hari!==last && !st.hari) ? `<tr><th colspan="9" scope="colgroup" style="background:var(--navy);color:#fff;position:static">${esc(HARI[j.hari])}, ${fmtDate(j.tarikh)}</th></tr>` : ""; last = j.hari;
-      const nx = j.acaraSeterusnya;
-      return hd + `<tr><td class="num"><b>${j.noAcara}</b></td><td style="white-space:nowrap">${esc(j.masa)}</td><td class="nm">${esc(j.namaAcara)}</td>
-        <td><span class="chip">${esc(j.kategori)}</span></td><td>${j.gabungKategori?`<span class="chip">${esc(j.gabungKategori)}</span>`:"-"}</td>
-        <td><span class="chip ${j.peringkat==="AKHIR"?"fin":"q"}">${esc(j.peringkat)}</span></td>
-        <td>${nx ? (nx.noAcara ? `<a href="#/keputusan?no=${nx.noAcara}">${esc(nx.kod)} → ${nx.noAcara}</a>` : esc(nx.teks)) : "-"}</td>
-        <td>${esc(j.jenis)}</td><td>${S.groups.has(j.noAcara)?`<a href="#/keputusan?no=${j.noAcara}">Lihat</a>`:"-"}</td></tr>`;
-    }).join("") || `<tr><td colspan="9" class="empty">Tiada acara sepadan.</td></tr>`;
-    $("#j-count",sec).textContent = `${rows.length} daripada ${S.jadual.length} acara`;
+(async function main(){
+  try{
+    const [data, rek] = await Promise.all([loadJSON("data.json"), loadJSON("rekod.json")]);
+    S.P = build(data, rek); S.teams = rek.pasukan.map(p => p.nama); S.kod = data.meta.kod;
+    $("#subtitle").textContent = rek.meta.nama;
+    $("#when").textContent = `Data peserta dieksport ${fmtDT(data.meta.tarikhExport)}`;
+    $("#foot").textContent = `Kod pertandingan: ${data.meta.kod}`;
+    $("#loading").remove(); $("#app").hidden = false; init();
+  }catch(e){
+    console.error(e);
+    $("#loading").outerHTML = `<div class="err" role="alert"><b>Data tidak dapat dimuatkan.</b><p>Pastikan <code>data.json</code> dan <code>rekod.json</code> berada dalam folder yang sama dengan <code>index.html</code>, dan halaman dibuka melalui pelayan web (cth. GitHub Pages), bukan dengan membuka fail terus (<code>file://</code>).</p><p class="sub">${esc(e.message)}</p></div>`;
   }
-  $$("#j-hari button",sec).forEach(b => b.addEventListener("click", () => { st.hari=b.dataset.v; $$("#j-hari button",sec).forEach(x=>x.setAttribute("aria-pressed", x===b)); render(); }));
-  $("#j-q",sec).addEventListener("input", debounce(e => { st.q=e.target.value; render(); }));
-  $("#j-k",sec).addEventListener("change", e => { st.kategori=e.target.value; render(); });
-  $("#j-p",sec).addEventListener("change", e => { st.peringkat=e.target.value; render(); });
-  $("#j-j",sec).addEventListener("change", e => { st.jenis=e.target.value; render(); });
-  render();
-}
-
-/* ============ 4. KEPUTUSAN ============ */
-const KP = {hari:"", q:"", kategori:"", jenis:"", no:"", shown:20};
-function initKeputusan(sec){
-  const cats = uniq([...S.groups.values()].map(b=>b[0].kategori)).sort();
-  sec.innerHTML = `<h2>Keputusan acara peringkat akhir</h2>
-  <div class="toolbar">
-    <div class="seg" role="group" aria-label="Hari" id="k-hari">
-      ${[["","Semua"],["ISNIN","Isnin"],["SELASA","Selasa"],["RABU","Rabu"]].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${v===""}">${l}</button>`).join("")}
-    </div>
-    <label class="grow">Carian<input type="search" id="k-q" placeholder="No. acara, nama acara, atlet, pasukan, no. badan…" autocomplete="off"></label>
-    <label>Kategori<select id="k-k">${options(cats)}</select></label>
-    <label>Jenis<select id="k-j">${options(["INDIVIDU","PASUKAN"])}</select></label>
-  </div>
-  <div id="k-note"></div>
-  <div class="count" id="k-count" aria-live="polite"></div>
-  <div id="k-list"></div>
-  <div class="pager"><button class="btn" id="k-more" type="button" hidden>Muat lagi</button></div>`;
-  const reset = () => { KP.shown = 20; render(); };
-  $$("#k-hari button",sec).forEach(b => b.addEventListener("click", () => { KP.hari=b.dataset.v; KP.no=""; reset(); }));
-  $("#k-q",sec).addEventListener("input", debounce(e => { KP.q=e.target.value; KP.no=""; reset(); }));
-  $("#k-k",sec).addEventListener("change", e => { KP.kategori=e.target.value; KP.no=""; reset(); });
-  $("#k-j",sec).addEventListener("change", e => { KP.jenis=e.target.value; KP.no=""; reset(); });
-  $("#k-more",sec).addEventListener("click", () => { KP.shown += 20; render(); });
-  sec._render = render;
-  function render(){
-    $$("#k-hari button",sec).forEach(b => b.setAttribute("aria-pressed", b.dataset.v===KP.hari));
-    const toks = norm(KP.q).split(/\s+/).filter(Boolean);
-    const out = [];
-    for(const [no, blocks] of S.groups){
-      const h = blocks[0];
-      if(KP.no){ if(String(no)!==String(KP.no)) continue; out.push(no); continue; }   // pautan terus: abaikan tapisan lain
-      if(KP.hari && h.hari!==KP.hari) continue;
-      if(KP.kategori && h.kategori!==KP.kategori) continue;
-      if(KP.jenis && h.jenis!==KP.jenis) continue;
-      if(toks.length){
-        const head = norm(`${no} ${h.namaAcara} ${h.kategori}`);
-        const all = head + " " + norm(blocks.map(b => b.keputusan.map(r => `${r.nama||""} ${r.pasukan||""} ${r.noBadan||""}`).join(" ")).join(" "));
-        if(!toks.every(t => all.includes(t))) continue;
-      }
-      out.push(no);
-    }
-    out.sort((a,b)=>a-b);
-    const part = out.slice(0, KP.shown);
-    $("#k-note",sec).innerHTML = KP.no ? `<p class="count">Menunjukkan acara ${esc(KP.no)}. <a href="#/keputusan" id="k-clear">Papar semua acara</a></p>` : "";
-    $("#k-list",sec).innerHTML = part.map(no => evCard(no, toks)).join("") || `<div class="card empty">${KP.no ? `Acara ${esc(KP.no)} bukan acara peringkat akhir, atau tiada keputusan akhir direkodkan.` : "Tiada keputusan sepadan."}</div>`;
-    $("#k-count",sec).textContent = `${part.length} daripada ${out.length} acara (jumlah ${S.groups.size})`;
-    $("#k-more",sec).hidden = part.length >= out.length;
-  }
-  render();
-}
-function evCard(no, toks){
-  const blocks = S.groups.get(no), h = blocks[0], ra = h.rekodAcara;
-  const recLine = ra.teks ? `<b>Rekod acara:</b> ${esc(ra.rekod||ra.teks)}${ra.pemegang?` · ${esc(ra.pemegang)}`:""}${ra.pasukan?` · ${esc(ra.pasukan)}`:""}${ra.tahun?` · ${ra.tahun}`:""}${ra.teks && !ra.pasukan?` <span class="sub">(${esc(ra.teks)})</span>`:""}`
-                           : `<b>Rekod acara:</b> -`;
-  const final = h.peringkat === "AKHIR";
-  const tbls = blocks.map(b => {
-    const ind = b.keputusan.some(r => r.nama);
-    const layak = b.keputusan.some(r => r.layak);
-    const head = `<tr><th class="num">Ked</th>${ind?'<th>No. badan</th><th>Nama peserta</th><th>T. lahir</th><th>Pasukan</th>':'<th>Kod</th><th>Pasukan</th>'}<th class="num">Rekod</th>${layak?'<th class="num">Layak</th>':''}<th>Catatan</th></tr>`;
-    const rows = b.keputusan.map(r => {
-      const cls = final && r.ked>=1 && r.ked<=3 ? `m${r.ked}` : "";
-      const hit = toks.length && ind && toks.some(t => norm(`${r.nama} ${r.pasukan} ${r.noBadan}`).includes(t)) ? " hit" : "";
-      const p = ind ? S.byBadan.get(r.noBadan) : null;
-      const nameCell = p ? `<a href="#" class="nm" data-peserta="${esc(r.noBadan)}">${esc(r.nama)}</a>` : `<span class="nm">${esc(r.nama||"")}</span>`;
-      return `<tr class="${cls}${hit}"><td class="num"><b>${r.ked || "-"}</b></td>
-        ${ind?`<td>${esc(r.noBadan)}</td><td>${nameCell}</td><td>${r.tLahir?fmtDate(r.tLahir):"-"}</td><td>${esc(r.pasukan)}</td>`:`<td>${esc(r.kodPasukan)}</td><td class="nm">${esc(r.pasukan)}</td>`}
-        <td class="num"><b>${esc(r.rekod||"-")}</b></td>
-        ${layak?`<td class="num">${r.layak?`<span class="chip q">${esc(r.layak)}</span>`:"-"}</td>`:""}
-        <td>${r.catatan ? `<span class="chip ${chipCls(r.catatan)}">${esc(r.catatan)}</span>` : "-"}</td></tr>`;
-    }).join("");
-    return `${b.saringan?`<div class="sar">Saringan ${esc(b.saringan)}</div>`:""}<div class="tbl-wrap" style="border:0;border-radius:0;box-shadow:none"><table><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
-  }).join("");
-  return `<article class="card ev" id="ev-${no}"><header>
-    <div class="no">${no}</div>
-    <div><h3>${esc(h.namaAcara)}</h3><div class="sub">${esc(HARI[h.hari])}, ${fmtDate(h.tarikh)} · ${esc(h.masa)}</div></div>
-    <div class="meta"><span class="chip">${esc(h.kategori)}</span><span class="chip ${final?"fin":"q"}">${esc(h.peringkat)}</span><span class="chip">${esc(h.jenis)}</span></div>
-  </header><div class="rec">${recLine}</div>${tbls}</article>`;
-}
-VIEWS["keputusan"].show = (sec, params) => {
-  const no = params.get("no") || "";
-  if(no !== KP.no){ KP.no = no; KP.shown = 20; }
-  sec._render();
-};
-document.addEventListener("click", e => {
-  const a = e.target.closest("[data-peserta]"); if(!a) return;
-  e.preventDefault(); const p = S.byBadan.get(a.dataset.peserta); if(p) openPeserta(p);
-});
-document.addEventListener("click", e => { if(e.target.id==="k-clear"){ KP.no=""; } });
-
-/* ============ 6. REKOD BARU ============ */
-function initRekodBaru(sec){
-  const st = {q:"", pasukan:"", hari:"", key:"bil", dir:1, page:1, size:50};
-  const tarikh = uniq(S.rek.rekodBaru.map(r=>r.tarikh)).sort();
-  sec.innerHTML = `<h2>Rekod baru (RBK)</h2>
-  <div class="grid stats" style="margin-bottom:12px"><div class="card stat r"><b>${S.rek.statistik.rekodBaru.RBK}</b><span>RBK</span></div><div class="card stat"><b>${S.rek.statistik.rekodBaru.MRK}</b><span>MRK</span></div><div class="card stat"><b>${S.rek.statistik.rekodBaru.RB}</b><span>RB</span></div></div>
-  <div class="toolbar">
-    <label class="grow">Carian<input type="search" id="r-q" placeholder="Nama peserta, no. acara, rekod…" autocomplete="off"></label>
-    <label>Pasukan<select id="r-t">${options(S.teams)}</select></label>
-    <label>Tarikh<select id="r-d">${`<option value="">Semua</option>`+tarikh.map(t=>`<option value="${t}">${fmtDate(t)}</option>`).join("")}</select></label>
-  </div>
-  <div class="count" id="r-count" aria-live="polite"></div>
-  <div class="tbl-wrap"><table id="r-tbl"><thead></thead><tbody></tbody></table></div><div class="pager" id="r-pager"></div>`;
-  const cols = [{t:"Bil",k:"bil",cls:"num"},{t:"Tarikh",k:"tarikh"},{t:"No acara",k:"noAcara",cls:"num"},{t:"Acara"},{t:"Nama peserta",k:"nama"},{t:"Pasukan",k:"pasukan"},{t:"Rekod",k:"rekod"},{t:"Catatan"}];
-  const tbl = $("#r-tbl",sec);
-  function render(){
-    const toks = norm(st.q).split(/\s+/).filter(Boolean);
-    let rows = S.rek.rekodBaru.filter(r => (!st.pasukan||r.pasukan===st.pasukan) && (!st.hari||r.tarikh===st.hari) && toks.every(t => norm(`${r.nama} ${r.noAcara} ${r.rekod} ${r.pasukan}`).includes(t)));
-    rows = sortBy(rows, st.key, st.dir);
-    const total = rows.length, start = (Math.min(st.page, Math.max(1,Math.ceil(total/st.size)))-1)*st.size, view = rows.slice(start,start+st.size);
-    $("thead",tbl).innerHTML = `<tr>${sortHeader(cols,st)}</tr>`;
-    $("tbody",tbl).innerHTML = view.map(r => `<tr><td class="num">${r.bil}</td><td>${fmtDate(r.tarikh)}</td><td class="num"><a href="#/keputusan?no=${r.noAcara}">${r.noAcara}</a></td>
-      <td>${esc(S.evInfo.get(r.noAcara)?.namaAcara||"")}</td><td class="nm">${esc(r.nama)}</td><td>${esc(r.pasukan)}</td><td><b>${esc(r.rekod)}</b></td><td><span class="chip rbk">${esc(r.catatan)}</span></td></tr>`).join("")
-      || `<tr><td colspan="${cols.length}" class="empty">Tiada rekod sepadan.</td></tr>`;
-    $("#r-count",sec).textContent = `Menunjukkan ${total?start+1:0}–${start+view.length} daripada ${total} rekod`;
-    pager(st,total,render,$("#r-pager",sec));
-  }
-  bindSort(tbl,st,render);
-  $("#r-q",sec).addEventListener("input", debounce(e => { st.q=e.target.value; st.page=1; render(); }));
-  $("#r-t",sec).addEventListener("change", e => { st.pasukan=e.target.value; st.page=1; render(); });
-  $("#r-d",sec).addEventListener("change", e => { st.hari=e.target.value; st.page=1; render(); });
-  render();
-}
-
+})();
 </script>
 </body>
 </html>
